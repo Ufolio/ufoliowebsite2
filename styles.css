@@ -205,6 +205,28 @@ p { margin: 0; }
 .toast-icon { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--green); color: #fff; font-size: 12px; font-weight: 700; }
 @keyframes toast-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 
+/* Tool rail down the window's left (Ufolio 0.55.2) */
+.window-body { display: flex; }
+.window-body .window-page { flex: 1; min-width: 0; }
+.rail { flex: none; width: 64px; padding: 16px 0 14px; background: var(--surface-2); border-right: 1px solid var(--line);
+  display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.rail-item { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10px; font-weight: 500; color: var(--text-2); }
+.rail-icon { position: relative; display: grid; place-items: center; width: 36px; height: 30px; border-radius: 9px; color: var(--text-2); }
+.rail-icon svg { width: 16px; height: 16px; fill: currentColor; }
+.rail-item.on .rail-icon { background: var(--surface); color: var(--green); }
+.rail-item.on { color: var(--text); }
+.rail-icon .counter { position: absolute; top: -6px; right: -10px; padding: 1px 5px; border-radius: 980px; background: #20994a; color: #fff;
+  font-size: 9px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.rail-gear { margin-top: auto; color: var(--text-3); }
+.rail-gear svg { width: 17px; height: 17px; }
+
+/* Honest note about YouTube */
+.yt-note { margin-top: 20px; display: flex; gap: 18px; align-items: flex-start; padding: 28px 32px; border-radius: var(--radius);
+  background: var(--space-2); border: 1px solid var(--space-3); }
+.yt-note-icon { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #ffb340; color: #2a1a00; font-weight: 800; font-size: 18px; }
+.yt-note h3 { font-size: 21px; }
+.yt-note p { margin-top: 8px; color: var(--space-text-2); font-size: 16px; max-width: 760px; }
+
 /* ---------- Stats ---------- */
 .stats { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--bg-tint); }
 .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
@@ -403,6 +425,9 @@ p { margin: 0; }
   .tab:nth-child(n+2) { display: none; }
   .fav-tile i { width: 44px; height: 44px; border-radius: 12px; }
   .toast { left: 16px; right: 16px; bottom: 16px; justify-content: center; }
+  .rail { width: 52px; gap: 10px; }
+  .rail-item > span:last-child { display: none; }
+  .yt-note { padding: 22px; flex-direction: column; gap: 12px; }
   .steps { grid-template-columns: 1fr; }
   .footer-inner { grid-template-columns: 1fr; }
   .footer nav { justify-content: flex-start; flex-wrap: wrap; }

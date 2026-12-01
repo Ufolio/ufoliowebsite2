@@ -35,8 +35,8 @@
 
   // Update channel picker (a demo of the one in Settings).
   const channels = {
-    stable: { detail: 'Finished releases only. Recommended for everyday browsing.', version: 'Ufolio 0.55.0' },
-    beta: { detail: 'New versions early, before everyone else. They may have rough edges, and if one won’t start, Ufolio offers to go back.', version: 'Ufolio 0.55.0-beta.1' },
+    stable: { detail: 'Finished releases only. Recommended for everyday browsing.', version: 'Ufolio 0.55.1' },
+    beta: { detail: 'New versions early, before everyone else. They may have rough edges, and if one won’t start, Ufolio offers to go back.', version: 'Ufolio 0.55.2-beta.1' },
   };
   const buttons = document.querySelectorAll('.segmented button');
   const detail = document.getElementById('channel-detail');
