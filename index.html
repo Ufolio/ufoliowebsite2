@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ufolio — The small, fast Mac browser with an ad blocker at its core</title>
+  <meta name="description" content="Ufolio is a native Mac browser built on WebKit. A 12 MB download, about 40 MB of memory, and Force Field: ads and trackers stopped before they load, YouTube included. Free and open source.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://ufoliobrowser.com/">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:title" content="Ufolio — Small but mighty.">
+  <meta property="og:description" content="The native Mac browser that's extraordinarily fast, light on memory, and blocks ads before they load.">
+  <meta property="og:image" content="https://ufoliobrowser.com/assets/icon-512.png">
+  <meta property="og:url" content="https://ufoliobrowser.com/">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav" id="top">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="Ufolio home">
+      <img src="assets/favicon.png" alt="" width="28" height="28">
+      <span>Ufolio</span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#speed">Speed</a>
+      <a href="#force-field">Force Field</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#features">Features</a>
+    </nav>
+    <a class="btn btn-small btn-accent" href="#download">Download</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap">
+      <a class="pill" href="#updates"><span class="dot"></span>New in 0.55 · Update channels &amp; a stronger YouTube shield</a>
+      <h1 class="display">Small but mighty.<br><span class="accent">Seriously fast.</span></h1>
+      <p class="lede">A native Mac browser built on WebKit, with an ad blocker at its core.
+        Light enough to sip memory, powerful enough for 250 open tabs.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/xchancrossings-beep/Ufolio2/releases/latest">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>
+          Download for Mac
+        </a>
+        <a class="btn btn-ghost" href="#features">Explore features <span aria-hidden="true">→</span></a>
+      </div>
+      <p class="meta">Free and open source · macOS 15 Sequoia or later · Apple Silicon &amp; Intel</p>
+    </div>
+
+    <!-- Flat browser illustration -->
+    <div class="wrap wide">
+      <div class="window" role="img" aria-label="The Ufolio browser window, showing a page with ads blocked">
+        <div class="window-bar">
+          <div class="lights"><i></i><i></i><i></i></div>
+          <div class="tabs">
+            <div class="tab active"><span class="fav fav-purple"></span>Ufolio — Start</div>
+            <div class="tab"><span class="fav fav-red"></span>Videos</div>
+            <div class="tab"><span class="fav fav-blue"></span>News</div>
+            <div class="tab sleeping"><span class="fav fav-green"></span>Docs <em>zZ</em></div>
+          </div>
+        </div>
+        <div class="window-tools">
+          <div class="tool-btns"><span class="tb"></span><span class="tb"></span></div>
+          <div class="address">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2h.5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zm1.5 0h4V5a2 2 0 0 0-4 0z"/></svg>
+            ufoliobrowser.com
+          </div>
+          <div class="shield-chip" title="Force Field">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 2.5 3v4.2c0 3.3 2.3 6.3 5.5 7.3 3.2-1 5.5-4 5.5-7.3V3z"/></svg>
+            <b class="counter" data-to="1284">1,284</b>
+          </div>
+        </div>
+        <div class="window-page">
+          <div class="page-hero">
+            <div class="ufo-scene" aria-hidden="true">
+              <span class="star s1"></span><span class="star s2"></span><span class="star s3"></span><span class="star s4"></span>
+              <img src="assets/icon-512.png" alt="" width="120" height="120">
+            </div>
+            <div class="page-search"><span></span>Search or enter an address</div>
+          </div>
+          <div class="page-grid">
+            <div class="fav-tile"><i class="t1"></i><span></span></div>
+            <div class="fav-tile"><i class="t2"></i><span></span></div>
+            <div class="fav-tile"><i class="t3"></i><span></span></div>
+            <div class="fav-tile"><i class="t4"></i><span></span></div>
+            <div class="fav-tile"><i class="t5"></i><span></span></div>
+            <div class="fav-tile"><i class="t6"></i><span></span></div>
+          </div>
+          <div class="toast"><span class="toast-icon">✓</span> 37 ads and trackers stopped on this page</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Numbers -->
+  <section class="stats">
+    <div class="wrap stats-grid">
+      <div class="stat"><strong>12<small>MB</small></strong><span>download, for Apple Silicon and Intel</span></div>
+      <div class="stat"><strong>40<small>MB</small></strong><span>of memory for the app itself</span></div>
+      <div class="stat"><strong>250</strong><span>open tabs, still light on RAM</span></div>
+      <div class="stat"><strong>0</strong><span>ads before your video plays</span></div>
+    </div>
+  </section>
+
+  <!-- Speed -->
+  <section class="section" id="speed">
+    <div class="wrap split">
+      <div class="copy">
+        <p class="eyebrow">Warp speed</p>
+        <h2>Pages load<br>before you click.</h2>
+        <p>Head Start begins loading the page you're about to open: the address you're typing,
+          the suggestion you arrow to, the link you point at. By the time you click, it's already there.</p>
+        <ul class="ticks">
+          <li>Apple's own WebKit engine, tuned for the Mac</li>
+          <li>Your first site ready the moment Ufolio opens</li>
+          <li>Back and Forward are instant</li>
+          <li>Tabs you're not using hand their memory back</li>
+        </ul>
+      </div>
+      <div class="panel panel-light">
+        <p class="panel-title">Time until a page is ready</p>
+        <div class="race">
+          <div class="lane">
+            <span class="lane-label">Typical browser</span>
+            <div class="track"><div class="bar bar-grey" style="--w:100%"></div></div>
+            <span class="lane-time">1.9 s</span>
+          </div>
+          <div class="lane">
+            <span class="lane-label">Ufolio</span>
+            <div class="track"><div class="bar bar-accent" style="--w:22%"></div></div>
+            <span class="lane-time accent">Ready</span>
+          </div>
+        </div>
+        <p class="panel-note">Illustrative. With Head Start the page has been fetching since you pointed at the link.</p>
+        <div class="modes">
+          <span>Automatic</span><span class="on">Performance</span><span>Balanced</span><span>Battery Saver</span><span>Eco</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Force Field (dark) -->
+  <section class="section dark" id="force-field">
+    <div class="wrap">
+      <div class="center-head">
+        <div class="shield-badge" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><path d="M24 3 7 9v12.6C7 31.5 14 40.5 24 44c10-3.5 17-12.5 17-22.4V9z"/><path class="check" d="m16 24 6 6 11-12"/></svg>
+        </div>
+        <p class="eyebrow">Force Field</p>
+        <h2>Ads don't stand a chance.</h2>
+        <p class="lede">Ads and trackers are stopped before they download, so busy pages land sooner
+          and use less data. YouTube included.</p>
+      </div>
+      <div class="ff-grid">
+        <article class="ff-card big">
+          <h3>YouTube, without the ads.</h3>
+          <p>The YouTube Shield stops ads before they're planned, so videos play straight through. It updates itself
+            when YouTube changes, without waiting for a new version of Ufolio.</p>
+          <div class="player" aria-hidden="true">
+            <div class="player-screen">
+              <span class="play"></span>
+              <span class="skip-tag">Ad skipped</span>
+            </div>
+            <div class="player-bar"><i></i></div>
+          </div>
+        </article>
+        <article class="ff-card">
+          <h3>No more cookie banners.</h3>
+          <p>Hidden automatically, so you never click "Reject all" again.</p>
+        </article>
+        <article class="ff-card">
+          <h3>Element Zapper.</h3>
+          <p>Point at anything annoying on a page. It's gone for good.</p>
+        </article>
+        <article class="ff-card">
+          <h3>Your own filter lists.</h3>
+          <p>EasyList, uBlock Origin and Adblock Plus lists, hosts files and Safari blockers.</p>
+        </article>
+        <article class="ff-card">
+          <h3>One click to lower it.</h3>
+          <p>Standard, Strict or Off, set per site whenever you need to.</p>
+        </article>
+        <article class="ff-card">
+          <h3>Always recharged.</h3>
+          <p>Filter lists refresh themselves every week, with a live count of everything zapped.</p>
+        </article>
+      </div>
+      <div class="chips" aria-label="Examples of things Force Field blocks">
+        <span>Ad servers</span><span>Tracking pixels</span><span>Cookie banners</span><span>Sign in with Google pop-ups</span>
+        <span>Newsletter pop-ups</span><span>Push prompts</span><span>Fingerprinting</span><span>Tracking redirects</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacy -->
+  <section class="section" id="privacy">
+    <div class="wrap">
+      <div class="center-head">
+        <p class="eyebrow">Cloaked by design</p>
+        <h2>Your browsing stays<br>on your Mac.</h2>
+      </div>
+      <div class="card-grid">
+        <article class="card">
+          <div class="icon i-purple"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.5 8 11 4.6-1.5 8-6 8-11V5z"/></svg></div>
+          <h3>Fingerprinting protection</h3>
+          <p>Third-party cookies blocked and Global Privacy Control sent to every site.</p>
+        </article>
+        <article class="card">
+          <div class="icon i-green"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></div>
+          <h3>Clean Links</h3>
+          <p>Strips utm_source, fbclid and gclid, and skips tracking redirects and AMP pages.</p>
+        </article>
+        <article class="card">
+          <div class="icon i-blue"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+          <h3>A password vault</h3>
+          <p>AES-256 encrypted, filled only on the exact site it belongs to, after Touch ID.</p>
+        </article>
+        <article class="card">
+          <div class="icon i-orange"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="5"/></svg></div>
+          <h3>Impostor alerts</h3>
+          <p>Spots look-alike addresses such as paypa1.com before you type anything.</p>
+        </article>
+        <article class="card">
+          <div class="icon i-pink"><svg viewBox="0 0 24 24"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><path d="M4 4l16 16"/></svg></div>
+          <h3>Stealth windows</h3>
+          <p>Leave no trace. Forget This Site wipes everything one site stored, in one go.</p>
+        </article>
+        <article class="card">
+          <div class="icon i-teal"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 14.5c3 0 6 1.5 6 4.5"/></svg></div>
+          <h3>Profiles</h3>
+          <p>Separate cookies and sign-ins, so two accounts can share one site.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features bento -->
+  <section class="section tint" id="features">
+    <div class="wrap">
+      <div class="center-head">
+        <p class="eyebrow">A joy to pilot</p>
+        <h2>Everything on board.<br>Nothing in the way.</h2>
+      </div>
+      <div class="bento">
+        <article class="tile t-wide t-purple">
+          <h3>Command Palette</h3>
+          <p>One box for tabs, commands, bookmarks and history.</p>
+          <div class="palette" aria-hidden="true">
+            <div class="palette-input"><kbd>⌘K</kbd> split</div>
+            <div class="palette-row on"><span class="pi"></span>Open in Split View</div>
+            <div class="palette-row"><span class="pi"></span>Split tabs into a new Orbit</div>
+          </div>
+        </article>
+        <article class="tile">
+          <h3>Split View</h3>
+          <p>Two pages side by side. Drag a link across to open it there.</p>
+          <div class="split-art" aria-hidden="true"><i></i><i></i></div>
+        </article>
+        <article class="tile">
+          <h3>Orbits</h3>
+          <p>Work, Personal and more, each with its own tabs.</p>
+          <div class="orbit-art" aria-hidden="true"><i></i><i></i><i></i></div>
+        </article>
+        <article class="tile">
+          <h3>Link Preview</h3>
+          <p>⌥-click a link to peek without leaving your page.</p>
+        </article>
+        <article class="tile">
+          <h3>Docked Sites</h3>
+          <p>Keep chat or music in a panel beside every page.</p>
+        </article>
+        <article class="tile">
+          <h3>Extensions</h3>
+          <p>Runs Chrome and Safari extensions on macOS 15.4 or later.</p>
+        </article>
+        <article class="tile t-wide t-green">
+          <h3>Tabs that rest</h3>
+          <p>Tab Sleep and Memory Saver hand memory back without reloading. Every tab wakes exactly where you left it.</p>
+          <div class="mem" aria-hidden="true">
+            <div class="mem-row"><span>Active</span><div><i style="--w:72%"></i></div></div>
+            <div class="mem-row"><span>Resting</span><div><i style="--w:18%"></i></div></div>
+            <div class="mem-row"><span>Hibernating</span><div><i style="--w:4%"></i></div></div>
+          </div>
+        </article>
+        <article class="tile">
+          <h3>Picture in Picture</h3>
+          <p>Videos pop out when you switch tabs, and back in when you return.</p>
+        </article>
+        <article class="tile">
+          <h3>Send to iPhone</h3>
+          <p>AirDrop, the Share menu or a QR code.</p>
+        </article>
+        <article class="tile">
+          <h3>Easy move</h3>
+          <p>Bring bookmarks from Safari, Chrome, Arc, Brave, Edge, Vivaldi or Firefox.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Update channels -->
+  <section class="section" id="updates">
+    <div class="wrap split reverse">
+      <div class="copy">
+        <p class="eyebrow">Always up to date</p>
+        <h2>Pick your channel.</h2>
+        <p>Ufolio updates itself quietly and shows you what's new. Choose Stable for finished releases,
+          or Beta to try new features first. Every update is signed and checked before it installs,
+          and if one ever won't start, Ufolio offers to go back.</p>
+      </div>
+      <div class="panel panel-light channel-panel">
+        <p class="panel-title">Settings › Software Update</p>
+        <div class="segmented" role="tablist" aria-label="Update channel">
+          <button role="tab" aria-selected="true" data-channel="stable">Stable</button>
+          <button role="tab" aria-selected="false" data-channel="beta">Beta</button>
+        </div>
+        <p class="channel-detail" id="channel-detail">Finished releases only. Recommended for everyday browsing.</p>
+        <div class="version-row">
+          <img src="assets/favicon.png" alt="" width="40" height="40">
+          <div><b id="channel-version">Ufolio 0.55.0</b><span>Up to date</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Download -->
+  <section class="section download" id="download">
+    <div class="wrap center-head">
+      <img class="dl-icon" src="assets/icon-512.png" alt="The Ufolio app icon" width="160" height="160">
+      <h2>Ready for liftoff?</h2>
+      <p class="lede">Free, open source, and yours in about 30 seconds.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary btn-large" href="https://github.com/xchancrossings-beep/Ufolio2/releases/latest">Download Ufolio for Mac</a>
+      </div>
+      <p class="meta">macOS 15 Sequoia or later · Apple Silicon &amp; Intel · 12 MB</p>
+      <ol class="steps">
+        <li><b>1</b><span>Open the downloaded DMG.</span></li>
+        <li><b>2</b><span>Drag Ufolio onto Applications.</span></li>
+        <li><b>3</b><span>First launch: allow it in System Settings › Privacy &amp; Security.</span></li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="brand"><img src="assets/favicon.png" alt="" width="22" height="22"><span>Ufolio</span></div>
+    <nav aria-label="Footer">
+      <a href="https://github.com/xchancrossings-beep/Ufolio2">Source code</a>
+      <a href="https://github.com/xchancrossings-beep/Ufolio2/releases">Release notes</a>
+      <a href="https://github.com/xchancrossings-beep/Ufolio2/issues">Feedback</a>
+    </nav>
+    <p>© 2026 Ufolio. Free software under the GNU GPL v3. This site uses no cookies and no trackers.</p>
+  </div>
+</footer>
+
+<script src="main.js" defer></script>
+</body>
+</html>
