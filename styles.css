@@ -220,6 +220,16 @@ p { margin: 0; }
 .rail-gear { margin-top: auto; color: var(--text-3); }
 .rail-gear svg { width: 17px; height: 17px; }
 
+/* Force Field inside the address bar (Ufolio 0.55.2) */
+.address { position: relative; }
+.shield-pill { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); display: flex; align-items: center; gap: 4px;
+  height: 22px; padding: 0 8px; border-radius: 980px; background: rgba(76,201,74,.16); color: #1f8f3c; font-size: 12px; }
+@media (prefers-color-scheme: dark) { .shield-pill { color: #5fd877; } }
+.shield-pill svg { width: 11px; height: 11px; fill: currentColor; }
+.shield-pill b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.more-btn { display: flex; gap: 3px; align-items: center; justify-content: center; width: 28px; height: 28px; }
+.more-btn i { width: 4px; height: 4px; border-radius: 50%; background: var(--text-3); }
+
 /* Honest note about YouTube */
 .yt-note { margin-top: 20px; display: flex; gap: 18px; align-items: flex-start; padding: 28px 32px; border-radius: var(--radius);
   background: var(--space-2); border: 1px solid var(--space-3); }
