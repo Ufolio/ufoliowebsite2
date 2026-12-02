@@ -497,12 +497,18 @@ p { margin: 0; }
 .lights circle:nth-child(4) { animation-delay: .9s; } .lights circle:nth-child(5) { animation-delay: 1.2s; }
 @keyframes blink { 0%,100% { fill: #4cc94a; } 50% { fill: #eafff0; } }
 .ad rect { fill: #ff5a5f; }
-.ad text { fill: #fff; font: 800 12px var(--font); text-anchor: middle; letter-spacing: .04em; }
+.ad text { fill: #fff; font: 800 11px var(--font); text-anchor: middle; letter-spacing: .04em; }
 .ad { opacity: 0; animation: abduct 7.2s cubic-bezier(.45,0,.55,1) infinite; }
-.ad1 { --x: 170px; --r: -14deg; }
-.ad2 { --x: 232px; --r: 10deg; animation-delay: 1.8s; }
-.ad3 { --x: 196px; --r: 18deg; animation-delay: 3.6s; }
-.ad4 { --x: 216px; --r: -8deg; animation-delay: 5.4s; }
+.ad1 { --x: 170px; --r: -14deg; animation-delay: 0.00s; } .ad1 rect { fill: #ff5a5f; } .ad1 text { fill: #fff; }
+.ad2 { --x: 232px; --r: 10deg; animation-delay: 0.72s; } .ad2 rect { fill: #ffb340; } .ad2 text { fill: #2a1a00; }
+.ad3 { --x: 196px; --r: 18deg; animation-delay: 1.44s; } .ad3 rect { fill: #0a84ff; } .ad3 text { fill: #fff; }
+.ad4 { --x: 216px; --r: -8deg; animation-delay: 2.16s; } .ad4 rect { fill: #ff375f; } .ad4 text { fill: #fff; }
+.ad5 { --x: 150px; --r: 22deg; animation-delay: 2.88s; } .ad5 rect { fill: #ff9f0a; } .ad5 text { fill: #2a1a00; }
+.ad6 { --x: 246px; --r: -16deg; animation-delay: 3.60s; } .ad6 rect { fill: #9b78ff; } .ad6 text { fill: #fff; }
+.ad7 { --x: 184px; --r: 6deg; animation-delay: 4.32s; } .ad7 rect { fill: #e85ad8; } .ad7 text { fill: #fff; }
+.ad8 { --x: 224px; --r: -20deg; animation-delay: 5.04s; } .ad8 rect { fill: #ff5a5f; } .ad8 text { fill: #fff; }
+.ad9 { --x: 206px; --r: 12deg; animation-delay: 5.76s; } .ad9 rect { fill: #0a84ff; } .ad9 text { fill: #fff; }
+.ad10 { --x: 162px; --r: -6deg; animation-delay: 6.48s; } .ad10 rect { fill: #ffb340; } .ad10 text { fill: #2a1a00; }
 @keyframes abduct {
   0%   { opacity: 0; transform: translate(var(--x), 470px) rotate(var(--r)) scale(1); }
   12%  { opacity: 1; }
