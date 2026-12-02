@@ -40,7 +40,27 @@
 
   <!-- Hero -->
   <section class="hero">
-    <div class="wrap">
+    <div class="sky" aria-hidden="true"><i class="stars s-a"></i><i class="stars s-b"></i><i class="stars s-c"></i></div>
+    <svg class="mothership" viewBox="0 0 400 520" aria-hidden="true">
+      <polygon class="beam" points="168,96 232,96 340,520 60,520"/>
+      <g class="abductees">
+        <g class="ad ad1"><rect x="-22" y="-14" width="44" height="28" rx="6"/><text y="5">AD</text></g>
+        <g class="ad ad2"><rect x="-18" y="-12" width="36" height="24" rx="5"/><text y="4">AD</text></g>
+        <g class="ad ad3"><rect x="-20" y="-13" width="40" height="26" rx="6"/><text y="5">AD</text></g>
+        <g class="ad ad4"><rect x="-16" y="-11" width="32" height="22" rx="5"/><text y="4">AD</text></g>
+      </g>
+      <g class="craft">
+        <ellipse class="dome" cx="200" cy="62" rx="40" ry="34"/>
+        <ellipse class="alien-head" cx="200" cy="58" rx="13" ry="15"/>
+        <ellipse class="alien-eye" cx="194" cy="56" rx="4" ry="5.5" transform="rotate(-18 194 56)"/>
+        <ellipse class="alien-eye" cx="206" cy="56" rx="4" ry="5.5" transform="rotate(18 206 56)"/>
+        <ellipse class="hull-under" cx="200" cy="88" rx="104" ry="22"/>
+        <ellipse class="hull" cx="200" cy="80" rx="104" ry="20"/>
+        <ellipse class="hull-band" cx="200" cy="84" rx="92" ry="9"/>
+        <g class="lights"><circle cx="132" cy="85" r="4"/><circle cx="166" cy="88" r="4"/><circle cx="200" cy="89" r="4"/><circle cx="234" cy="88" r="4"/><circle cx="268" cy="85" r="4"/></g>
+      </g>
+    </svg>
+    <div class="wrap hero-copy">
       <a class="pill" href="#updates"><span class="dot"></span>New in 0.55 · A cleaner toolbar &amp; YouTube that always plays</a>
       <h1 class="display">Small but mighty.<br><span class="accent">Seriously fast.</span></h1>
       <p class="lede">A native Mac browser built on WebKit, with an ad blocker at its core.
@@ -109,12 +129,17 @@
       <div class="stat"><strong>0</strong><span>ads before your video plays</span></div>
     </div>
   </section>
+  <!-- Sightings log -->
+  <div class="log" aria-label="Sightings log: the kinds of things Force Field stops">
+    <span class="log-label"><i></i>Sightings log</span>
+    <div class="log-window"><ul class="log-track"><li><b>#0001</b>Tracking pixel <em>abducted</em></li><li><b>#0002</b>Cookie banner <em>vaporised</em></li><li><b>#0003</b>Autoplay video ad <em>grounded</em></li><li><b>#0004</b>Fingerprint script <em>scrambled</em></li><li><b>#0005</b>Newsletter pop-up <em>beamed up</em></li><li><b>#0006</b>Push prompt <em>intercepted</em></li><li><b>#0007</b>Pre-roll ad <em>never landed</em></li><li><b>#0008</b>Tracking redirect <em>rerouted</em></li><li><b>#0009</b>Sign in with Google pop-up <em>cloaked</em></li></ul><ul class="log-track" aria-hidden="true"><li><b>#0001</b>Tracking pixel <em>abducted</em></li><li><b>#0002</b>Cookie banner <em>vaporised</em></li><li><b>#0003</b>Autoplay video ad <em>grounded</em></li><li><b>#0004</b>Fingerprint script <em>scrambled</em></li><li><b>#0005</b>Newsletter pop-up <em>beamed up</em></li><li><b>#0006</b>Push prompt <em>intercepted</em></li><li><b>#0007</b>Pre-roll ad <em>never landed</em></li><li><b>#0008</b>Tracking redirect <em>rerouted</em></li><li><b>#0009</b>Sign in with Google pop-up <em>cloaked</em></li></ul></div>
+  </div>
 
   <!-- Speed -->
   <section class="section" id="speed">
     <div class="wrap split">
       <div class="copy">
-        <p class="eyebrow">Warp speed</p>
+        <p class="eyebrow"><span class="case">File 01</span>Warp speed</p>
         <h2>Pages load<br>before you click.</h2>
         <p>Head Start begins loading the page you're about to open: the address you're typing,
           the suggestion you arrow to, the link you point at. By the time you click, it's already there.</p>
@@ -149,12 +174,18 @@
 
   <!-- Force Field (dark) -->
   <section class="section dark" id="force-field">
+    <svg class="crop" viewBox="0 0 600 600" aria-hidden="true">
+      <circle cx="300" cy="300" r="290"/><circle cx="300" cy="300" r="230"/><circle cx="300" cy="300" r="170"/>
+      <circle cx="300" cy="10" r="34"/><circle cx="300" cy="590" r="34"/><circle cx="10" cy="300" r="34"/><circle cx="590" cy="300" r="34"/>
+      <circle cx="300" cy="70" r="14"/><circle cx="300" cy="530" r="14"/><circle cx="70" cy="300" r="14"/><circle cx="530" cy="300" r="14"/>
+      <path d="M300 10V130M300 470V590M10 300H130M470 300H590"/>
+    </svg>
     <div class="wrap">
       <div class="center-head">
         <div class="shield-badge" aria-hidden="true">
           <svg viewBox="0 0 48 48"><path d="M24 3 7 9v12.6C7 31.5 14 40.5 24 44c10-3.5 17-12.5 17-22.4V9z"/><path class="check" d="m16 24 6 6 11-12"/></svg>
         </div>
-        <p class="eyebrow">Force Field</p>
+        <p class="eyebrow"><span class="case">File 02</span>Force Field</p>
         <h2>Ads don't stand a chance.</h2>
         <p class="lede">Ads and trackers are stopped before they download, so busy pages land sooner
           and use less data. YouTube included.</p>
@@ -196,6 +227,7 @@
       <aside class="yt-note" role="note">
         <div class="yt-note-icon" aria-hidden="true">!</div>
         <div>
+          <p class="report-tag">Field report</p>
           <h3>A straight answer about YouTube.</h3>
           <p>Ad blocking on YouTube isn't guaranteed. Before you decide that's a deal breaker, know that
             every browser and ad blocker struggles here: YouTube rolls out aggressive changes almost every
@@ -214,7 +246,7 @@
   <section class="section" id="privacy">
     <div class="wrap">
       <div class="center-head">
-        <p class="eyebrow">Cloaked by design</p>
+        <p class="eyebrow"><span class="case">File 03</span>Cloaked by design</p>
         <h2>Your browsing stays<br>on your Mac.</h2>
       </div>
       <div class="card-grid">
@@ -256,7 +288,7 @@
   <section class="section tint" id="features">
     <div class="wrap">
       <div class="center-head">
-        <p class="eyebrow">A joy to pilot</p>
+        <p class="eyebrow"><span class="case">File 04</span>A joy to pilot</p>
         <h2>Everything on board.<br>Nothing in the way.</h2>
       </div>
       <div class="bento">
@@ -332,7 +364,7 @@
   <section class="section" id="updates">
     <div class="wrap split reverse">
       <div class="copy">
-        <p class="eyebrow">Always up to date</p>
+        <p class="eyebrow"><span class="case">File 05</span>Always up to date</p>
         <h2>Pick your channel.</h2>
         <p>Ufolio updates itself quietly and shows you what's new. Choose Stable for finished releases,
           or Beta to try new features first. Every update is signed and checked before it installs,
@@ -356,7 +388,7 @@
   <!-- Download -->
   <section class="section download" id="download">
     <div class="wrap center-head">
-      <img class="dl-icon" src="assets/icon-512.png" alt="The Ufolio app icon" width="160" height="160">
+      <div class="dl-craft"><span class="dl-beam" aria-hidden="true"></span><img class="dl-icon" src="assets/icon-512.png" alt="The Ufolio app icon" width="160" height="160"></div>
       <h2>Ready for liftoff?</h2>
       <p class="lede">Free, open source, and yours in about 30 seconds.</p>
       <div class="cta-row">
@@ -381,6 +413,7 @@
       <a href="releases/">Release notes</a>
       <a href="https://github.com/xchancrossings-beep/Ufolio2/issues">Feedback</a>
     </nav>
+    <p class="eot">End of transmission.</p>
     <p>© 2026 Ufolio. Free software under the GNU GPL v3. This site uses no cookies and no trackers.</p>
   </div>
 </footer>

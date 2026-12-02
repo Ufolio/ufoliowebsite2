@@ -448,3 +448,111 @@ p { margin: 0; }
   .reveal { opacity: 1; transform: none; }
   .bar, .mem-row i { width: var(--w); }
 }
+
+/* =====================================================================
+   UFO lore — night-sky hero, case files, sightings log, crop circles.
+   Still flat: solid shapes and colour, no blur or glass.
+   ===================================================================== */
+.hero { position: relative; background: var(--space); color: var(--space-text); padding-top: 200px; isolation: isolate; }
+.hero .lede { color: var(--space-text-2); }
+.hero .meta { color: #8a83b0; }
+.hero .accent { color: #b69bff; }
+.hero .pill { background: #241a4a; color: #cbbcff; }
+.hero .btn-primary { background: #fff; color: #0b0820; }
+.hero .btn-primary:hover { background: #b69bff; color: #0b0820; }
+.hero .btn-ghost { color: #b69bff; }
+.hero-copy { position: relative; z-index: 2; }
+.hero .wrap.wide { position: relative; z-index: 2; }
+
+/* Stars: tiny solid dots tiled at three scales, a few twinkling. */
+.sky { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.stars { position: absolute; inset: 0; }
+.s-a { background-image:
+    radial-gradient(circle at 23px 41px, #fff 1px, transparent 1.5px),
+    radial-gradient(circle at 151px 17px, #fff 1px, transparent 1.5px),
+    radial-gradient(circle at 97px 133px, #cbbcff 1px, transparent 1.5px),
+    radial-gradient(circle at 211px 189px, #fff 1px, transparent 1.5px);
+  background-size: 240px 220px; opacity: .55; }
+.s-b { background-image:
+    radial-gradient(circle at 61px 93px, #fff 1.4px, transparent 2px),
+    radial-gradient(circle at 287px 251px, #9ff0e2 1.4px, transparent 2px);
+  background-size: 360px 330px; animation: twinkle 4.5s ease-in-out infinite; }
+.s-c { background-image: radial-gradient(circle at 340px 60px, #fff 2px, transparent 2.6px);
+  background-size: 520px 470px; animation: twinkle 6s 1.5s ease-in-out infinite; }
+@keyframes twinkle { 0%,100% { opacity: .9; } 50% { opacity: .25; } }
+
+/* The mothership, beaming ads up out of the page. */
+.mothership { position: absolute; z-index: 1; left: 50%; top: 24px; width: 400px; height: 520px; margin-left: -200px; pointer-events: none; overflow: visible; }
+.mothership .craft { animation: hover 6s ease-in-out infinite; }
+.beam { fill: #36b3a8; opacity: .14; animation: beam 6s ease-in-out infinite; transform-origin: 200px 96px; }
+@keyframes beam { 0%,100% { opacity: .12; } 50% { opacity: .2; } }
+.dome { fill: #9ff0e2; opacity: .35; }
+.alien-head { fill: #4cc94a; }
+.alien-eye { fill: #0b0820; }
+.hull-under { fill: #5b5390; }
+.hull { fill: #d9d4f2; }
+.hull-band { fill: #a49cd0; }
+.lights circle { fill: #4cc94a; animation: blink 1.8s ease-in-out infinite; }
+.lights circle:nth-child(2) { animation-delay: .3s; } .lights circle:nth-child(3) { animation-delay: .6s; }
+.lights circle:nth-child(4) { animation-delay: .9s; } .lights circle:nth-child(5) { animation-delay: 1.2s; }
+@keyframes blink { 0%,100% { fill: #4cc94a; } 50% { fill: #eafff0; } }
+.ad rect { fill: #ff5a5f; }
+.ad text { fill: #fff; font: 800 12px var(--font); text-anchor: middle; letter-spacing: .04em; }
+.ad { opacity: 0; animation: abduct 7.2s cubic-bezier(.45,0,.55,1) infinite; }
+.ad1 { --x: 170px; --r: -14deg; }
+.ad2 { --x: 232px; --r: 10deg; animation-delay: 1.8s; }
+.ad3 { --x: 196px; --r: 18deg; animation-delay: 3.6s; }
+.ad4 { --x: 216px; --r: -8deg; animation-delay: 5.4s; }
+@keyframes abduct {
+  0%   { opacity: 0; transform: translate(var(--x), 470px) rotate(var(--r)) scale(1); }
+  12%  { opacity: 1; }
+  80%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(200px, 104px) rotate(calc(var(--r) * -2)) scale(.2); }
+}
+
+/* Case-file tags on each section. */
+.eyebrow .case {
+  display: inline-block; margin-right: 12px; padding: 3px 9px 2px; border: 1.5px solid currentColor; border-radius: 6px;
+  font: 700 11px/1.4 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .14em; text-transform: uppercase;
+  vertical-align: 2px; opacity: .85;
+}
+
+/* Sightings log: a slow ticker of what Force Field stops. */
+.log { display: flex; align-items: center; gap: 20px; padding: 16px 0 16px 24px; background: var(--space); color: var(--space-text-2);
+  font: 500 13px/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .02em; overflow: hidden; }
+.log-label { flex: none; display: flex; align-items: center; gap: 8px; color: #4cc94a; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; font-size: 11px; }
+.log-label i { width: 8px; height: 8px; border-radius: 50%; background: #4cc94a; animation: blink-dot 1.4s ease-in-out infinite; }
+@keyframes blink-dot { 50% { opacity: .2; } }
+.log-window { display: flex; overflow: hidden; min-width: 0; flex: 1;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.log-track { flex: none; display: flex; gap: 40px; margin: 0; padding: 0 40px 0 0; list-style: none; animation: ticker 60s linear infinite; }
+.log-track li { white-space: nowrap; }
+.log-track b { color: #8a83b0; font-weight: 500; margin-right: 10px; }
+.log-track em { font-style: normal; color: #9ff0e2; }
+@keyframes ticker { to { transform: translateX(-100%); } }
+
+/* Crop circles behind Force Field. */
+.dark { position: relative; overflow: hidden; }
+.dark > .wrap { position: relative; }
+.crop { position: absolute; left: 50%; top: -120px; width: 900px; height: 900px; margin-left: -450px; pointer-events: none; }
+.crop circle, .crop path { fill: none; stroke: #1b1540; stroke-width: 2; }
+.report-tag { margin-bottom: 8px; font: 700 11px/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .16em; text-transform: uppercase; color: #ffb340; }
+
+/* Download: the icon hovers in its own beam. */
+.dl-craft { position: relative; width: 240px; margin: 0 auto; }
+.dl-craft .dl-icon { position: relative; z-index: 1; }
+.dl-beam { position: absolute; left: 50%; top: 110px; width: 240px; height: 150px; margin-left: -120px;
+  background: var(--teal); opacity: .14; clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%); }
+
+.footer .eot { font: 700 11px/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--text-2); }
+
+@media (max-width: 734px) {
+  .hero { padding-top: 150px; }
+  .mothership { width: 280px; height: 364px; margin-left: -140px; top: 14px; }
+  .crop { width: 640px; height: 640px; margin-left: -320px; }
+  .log { padding-left: 16px; gap: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ad { opacity: 0; }
+  .log-window { overflow-x: auto; }
+}
