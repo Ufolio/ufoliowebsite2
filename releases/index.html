@@ -34,7 +34,7 @@
   </style>
 </head>
 <body>
-<header class="nav">
+<header class="nav lg">
   <div class="nav-inner">
     <a class="brand" href="../"><img src="../assets/favicon.png" alt="" width="28" height="28"><span>Ufolio</span></a>
     <nav class="nav-links" aria-label="Sections">
@@ -50,7 +50,7 @@
       <p class="eyebrow">Release timeline</p>
       <h1>What's new in Ufolio.</h1>
       <p class="lede">Every version, newest first. Beta versions come first to the Beta channel in Settings › Software Update.</p>
-      <div class="rel-filter" role="group" aria-label="Show">
+      <div class="rel-filter lg" role="group" aria-label="Show">
         <button aria-pressed="true" data-show="all">All</button>
         <button aria-pressed="false" data-show="release">Releases</button>
         <button aria-pressed="false" data-show="beta">Betas</button>
@@ -115,7 +115,7 @@
     const beta = v.version.includes('-');
     const label = beta ? 'Beta' + (v.version.match(/beta\.(\d+)/) ? ' ' + v.version.match(/beta\.(\d+)/)[1] : '') : 'Release';
     return `<article class="release ${beta ? 'beta' : 'stable'}">
-      <div class="release-card">
+      <div class="release-card lg">
         <div class="release-head"><h2>Ufolio ${esc(v.version)}</h2><span class="badge">${label}</span>${dates[v.version] ? `<time class="rel-date" datetime="${esc(dates[v.version])}">${fmt.format(new Date(dates[v.version]))}</time>` : ''}</div>
         ${v.sections.map(s => `${s.title ? `<h3>${inline(s.title)}</h3>` : ''}<ul>${s.items.map(i => `<li>${inline(i)}</li>`).join('')}</ul>`).join('')}
       </div></article>`;
@@ -130,5 +130,6 @@
   }));
 })();
 </script>
+<script src="../glass.js" defer></script>
 </body>
 </html>

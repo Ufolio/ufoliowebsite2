@@ -1,5 +1,5 @@
 /* Ufolio — ufoliobrowser.com
-   Flat, Apple-style: big type, generous space, solid colour. No blur, no glass. */
+   Apple-style: big type, generous space, and Liquid Glass (see the end of this file and glass.js). */
 
 :root {
   --bg: #ffffff;
@@ -482,7 +482,7 @@ p { margin: 0; }
 @keyframes twinkle { 0%,100% { opacity: .9; } 50% { opacity: .25; } }
 
 /* The mothership, beaming ads up out of the page. */
-.mothership { position: absolute; z-index: 1; left: 50%; top: 24px; width: 400px; height: 520px; margin-left: -200px; pointer-events: none; overflow: visible; }
+.mothership { position: absolute; z-index: 1; left: 50%; top: 70px; width: 400px; height: 520px; margin-left: -200px; pointer-events: none; overflow: visible; }
 .mothership .craft { animation: hover 6s ease-in-out infinite; }
 .beam { fill: #36b3a8; opacity: .14; animation: beam 6s ease-in-out infinite; transform-origin: 200px 96px; }
 @keyframes beam { 0%,100% { opacity: .12; } 50% { opacity: .2; } }
@@ -561,4 +561,197 @@ p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   .ad { opacity: 0; }
   .log-window { overflow-x: auto; }
+}
+
+
+/* =====================================================================
+   Liquid Glass
+   Every .lg is a pane of glass: frosted, with a lit rim and a soft shadow.
+   In Chromium, glass.js also bends the page behind its rim like a lens.
+   ===================================================================== */
+:root {
+  --glass-fill: rgba(255,255,255,.52);
+  --glass-fill-strong: rgba(255,255,255,.72);
+  --glass-blur: 18px;
+  --glass-rim-hi: rgba(255,255,255,.95);
+  --glass-rim-lo: rgba(255,255,255,.25);
+  --glass-shadow: 0 1px 1px rgba(0,0,0,.04), 0 10px 34px rgba(40,20,90,.10);
+  --glass-inner: inset 0 1px 0 rgba(255,255,255,.65), inset 0 -1px 0 rgba(255,255,255,.18);
+  --wash-1: rgba(155,120,255,.30);
+  --wash-2: rgba(54,179,168,.22);
+  --wash-3: rgba(255,159,10,.16);
+  --bg-tint: transparent;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --glass-fill: rgba(44,42,58,.42);
+    --glass-fill-strong: rgba(52,50,66,.66);
+    --glass-rim-hi: rgba(255,255,255,.42);
+    --glass-rim-lo: rgba(255,255,255,.06);
+    --glass-shadow: 0 1px 1px rgba(0,0,0,.3), 0 14px 40px rgba(0,0,0,.45);
+    --glass-inner: inset 0 1px 0 rgba(255,255,255,.14), inset 0 -1px 0 rgba(255,255,255,.04);
+    --wash-1: rgba(124,84,255,.42);
+    --wash-2: rgba(54,179,168,.26);
+    --wash-3: rgba(232,90,216,.18);
+  }
+}
+
+.lg {
+  position: relative;
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.8);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.8);
+  box-shadow: var(--glass-inner), var(--glass-shadow);
+  border: 0;
+}
+/* Chromium: the rim bends what's behind it, then the glass frosts it. */
+.lg.lg-refract {
+  backdrop-filter: var(--lg-lens) blur(var(--glass-blur)) saturate(1.8);
+}
+/* The lit rim: bright where the light catches the top left and bottom right. */
+.lg::before {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  border-radius: inherit; padding: 1px;
+  background: linear-gradient(135deg, var(--glass-rim-hi), var(--glass-rim-lo) 32%, var(--glass-rim-lo) 68%, var(--glass-rim-hi));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .lg, .lg.lg-refract { background: var(--surface); backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+
+/* Soft colour washes behind the light sections, for the glass to catch. */
+main { position: relative; isolation: isolate; }
+.section:not(.dark), .stats, .download {
+  position: relative;
+  background:
+    radial-gradient(40% 50% at 12% 20%, var(--wash-1), transparent 70%),
+    radial-gradient(38% 46% at 88% 70%, var(--wash-2), transparent 70%),
+    radial-gradient(30% 40% at 60% 8%, var(--wash-3), transparent 70%),
+    var(--bg);
+}
+#features { background:
+    radial-gradient(42% 40% at 85% 15%, var(--wash-1), transparent 70%),
+    radial-gradient(40% 40% at 10% 75%, var(--wash-2), transparent 70%),
+    radial-gradient(30% 30% at 50% 50%, var(--wash-3), transparent 70%),
+    var(--bg); }
+.stats { border: 0; }
+.stat + .stat { border-left-color: rgba(127,127,140,.18); }
+
+/* ---------- Floating glass navigation ---------- */
+.nav.lg {
+  position: fixed; top: 12px; left: 50%; transform: translateX(-50%);
+  width: min(var(--wrap), calc(100% - 24px));
+  border-radius: 980px;
+  --glass-fill: var(--glass-fill-strong);
+}
+.nav.lg .nav-inner { height: 52px; padding: 0 8px 0 18px; }
+.nav.lg .btn-small { height: 36px; padding: 0 18px; }
+main > .rel-hero { padding-top: 150px; }
+.hero { padding-top: 220px; }
+:target, section[id] { scroll-margin-top: 80px; }
+
+/* ---------- Glass buttons and pills ---------- */
+.btn-glass {
+  color: var(--text); padding: 0 24px;
+  --glass-fill: rgba(255,255,255,.16);
+}
+.btn-glass span { transition: transform .2s; display: inline-block; }
+.btn-glass:hover span { transform: translateX(4px); }
+.hero .btn-glass { color: #fff; }
+.btn-glass:hover { --glass-fill: rgba(255,255,255,.26); }
+.btn-primary, .btn-accent { box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 8px 24px rgba(108,63,209,.25); }
+.btn { transition: transform .35s cubic-bezier(.3,1.6,.5,1), background-color .2s, color .2s, box-shadow .2s; }
+.btn:hover { transform: scale(1.03); }
+.btn:active { transform: scale(.96); }
+.hero .pill.lg { --glass-fill: rgba(255,255,255,.10); color: #e6dcff; }
+
+/* ---------- Glass cards ---------- */
+.card.lg, .tile.lg, .panel.lg, .steps li.lg, .version-row.lg { border-radius: var(--radius); }
+.panel-light.lg { background: var(--glass-fill); }
+.card.lg { transition: transform .45s cubic-bezier(.3,1.4,.5,1), box-shadow .3s; }
+.card.lg:hover { transform: translateY(-6px) scale(1.01); }
+.tile.lg.t-purple { --glass-fill: rgba(108,63,209,.82); --glass-rim-hi: rgba(255,255,255,.6); }
+.tile.lg.t-green { --glass-fill: rgba(76,201,74,.82); --glass-rim-hi: rgba(255,255,255,.7); }
+.track { background: rgba(127,127,140,.16); }
+.modes span { background: rgba(127,127,140,.14); }
+.version-row.lg { border-radius: 18px; --glass-fill: var(--glass-fill-strong); }
+.steps li.lg { border-radius: 22px; }
+
+/* Glass over deep space: Force Field. */
+.dark .lg {
+  --glass-fill: rgba(60,48,120,.22);
+  --glass-rim-hi: rgba(200,185,255,.45);
+  --glass-rim-lo: rgba(200,185,255,.05);
+  --glass-shadow: 0 18px 50px rgba(0,0,0,.45);
+  --glass-inner: inset 0 1px 0 rgba(255,255,255,.12);
+}
+.dark .ff-card.lg { background: var(--glass-fill); }
+.dark { background:
+    radial-gradient(50% 40% at 20% 30%, rgba(108,63,209,.35), transparent 70%),
+    radial-gradient(40% 40% at 85% 75%, rgba(54,179,168,.22), transparent 70%),
+    var(--space); }
+.yt-note.lg { border-radius: var(--radius); }
+
+/* ---------- Segmented control: a glass thumb that glides ---------- */
+.segmented { position: relative; background: rgba(127,127,140,.16); border-radius: 980px; }
+.segmented button { position: relative; z-index: 1; border-radius: 980px; transition: color .25s; }
+.segmented button[aria-selected="true"] { background: transparent; box-shadow: none; }
+.segmented::after {
+  content: ""; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px);
+  border-radius: 980px; background: var(--glass-fill-strong);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 2px 10px rgba(0,0,0,.12);
+  transition: transform .5s cubic-bezier(.3,1.5,.5,1);
+}
+.segmented:has(button[data-channel="beta"][aria-selected="true"])::after { transform: translateX(100%); }
+.rel-filter.lg { border-radius: 980px; padding: 4px; }
+.rel-filter.lg button { border-radius: 980px; }
+
+/* ---------- The browser window, in the new Ufolio design ---------- */
+.window {
+  border: 0; border-radius: 22px 22px 0 0;
+  background:
+    radial-gradient(60% 80% at 20% 0%, rgba(155,120,255,.22), transparent 70%),
+    radial-gradient(50% 70% at 90% 30%, rgba(54,179,168,.16), transparent 70%),
+    var(--surface);
+  box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 30px 80px rgba(0,0,0,.45);
+}
+.window .lg { --glass-shadow: 0 1px 2px rgba(0,0,0,.06), 0 4px 14px rgba(40,20,90,.08); --glass-blur: 12px; }
+.window-bar { gap: 10px; padding: 12px 14px 8px; background: transparent; }
+.window-bar .lights { padding: 0 6px 0 4px; }
+.cluster { display: flex; align-items: center; height: 36px; padding: 3px; border-radius: 980px; flex: none; }
+.tbtn { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; color: var(--text); opacity: .72; }
+.tbtn.off { opacity: .25; }
+.tbtn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.tbtn svg circle { fill: currentColor; stroke-width: 1.3; }
+.window-bar .address {
+  flex: 1; max-width: 520px; margin: 0 auto; height: 36px; border-radius: 980px;
+  display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 44px;
+  font-size: 13px; color: var(--text); background: var(--glass-fill);
+}
+.tabs { display: flex; gap: 6px; padding: 2px 14px 10px; }
+.tabs .tab { padding: 7px 14px; border-radius: 980px; font-size: 12.5px; }
+.tabs .tab.active { background: var(--glass-fill-strong); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 2px 8px rgba(0,0,0,.08); }
+.window-tools { display: none; }
+.window-page { background: transparent; }
+
+@media (max-width: 734px) {
+  .nav.lg { top: 8px; width: calc(100% - 16px); }
+  .nav.lg .nav-links { display: none; }
+  .nav.lg .btn-small { margin-left: auto; }
+  .hero { padding-top: 160px; }
+  .window-bar .cluster:nth-of-type(1), .window-bar .cluster:last-child { display: none; }
+  .window-bar .address { padding: 0 40px 0 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .segmented::after, .card.lg, .btn { transition: none; }
+}
+.release-card.lg { background: var(--glass-fill); }
+body {
+  background:
+    radial-gradient(40% 35% at 10% 10%, var(--wash-1), transparent 70%),
+    radial-gradient(40% 35% at 90% 60%, var(--wash-2), transparent 70%),
+    var(--bg) fixed;
+  background-attachment: fixed;
 }
