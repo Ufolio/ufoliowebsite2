@@ -1,0 +1,259 @@
+/* Event horizon: a laptop opens as you scroll, a black hole lights its screen, and Ufolio's
+   features come out of it. horizon.js sets the custom properties below from the scroll
+   position (0 to 1), so scrolling back up plays it all in reverse. */
+
+.horizon {
+  --open: 0;        /* the lid: 0 shut, 1 open */
+  --lit: 0;         /* the black hole's brightness */
+  --head: 0;        /* the heading */
+  position: relative;
+  height: 460vh;
+  background: #03020a;
+  color: #f5f3ff;
+}
+
+.hz-stage {
+  position: sticky; top: 0;
+  height: 100vh; height: 100svh;
+  overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 72px 0 24px;
+}
+
+/* A quiet sky, and the black hole's light spilling into the room as it brightens. */
+.hz-sky {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(1px 1px at 12% 18%, rgba(255,255,255,.7), transparent 60%),
+    radial-gradient(1px 1px at 27% 72%, rgba(255,255,255,.5), transparent 60%),
+    radial-gradient(1.4px 1.4px at 41% 9%, rgba(255,255,255,.6), transparent 60%),
+    radial-gradient(1px 1px at 63% 86%, rgba(255,255,255,.45), transparent 60%),
+    radial-gradient(1.2px 1.2px at 78% 14%, rgba(255,255,255,.6), transparent 60%),
+    radial-gradient(1px 1px at 91% 58%, rgba(255,255,255,.5), transparent 60%),
+    radial-gradient(1px 1px at 6% 52%, rgba(255,255,255,.4), transparent 60%),
+    radial-gradient(1.3px 1.3px at 52% 40%, rgba(255,255,255,.35), transparent 60%),
+    radial-gradient(1px 1px at 86% 92%, rgba(255,255,255,.4), transparent 60%),
+    radial-gradient(1px 1px at 34% 30%, rgba(255,255,255,.3), transparent 60%),
+    radial-gradient(ellipse 80% 60% at 50% 110%, rgba(64,40,140,.35), transparent 70%);
+}
+.hz-glow {
+  position: absolute; left: 50%; top: 52%;
+  width: 130vmin; height: 90vmin;
+  transform: translate(-50%, -50%) scale(calc(.7 + var(--lit) * .35));
+  background: radial-gradient(closest-side, rgba(255,196,140,.22), rgba(170,120,255,.12) 45%, transparent 75%);
+  opacity: var(--lit);
+  pointer-events: none;
+  filter: blur(10px);
+}
+
+.hz-head {
+  position: relative; z-index: 2;
+  text-align: center;
+  margin-bottom: clamp(16px, 3.5vh, 40px);
+  opacity: var(--head);
+  transform: translateY(calc((1 - var(--head)) * 24px));
+}
+.hz-eyebrow { font-size: 17px; font-weight: 600; color: #b9a2ff; margin-bottom: 8px; letter-spacing: -0.01em; }
+.hz-head h2 { font-size: clamp(36px, 5.4vw, 64px); line-height: 1.04; color: #fff; }
+
+/* ---------- The laptop ---------- */
+.hz-scene {
+  --lw: min(620px, 50vw, calc((100svh - 290px) * .92));
+  position: relative; z-index: 1;
+  width: min(1280px, 96vw);
+  display: grid;
+  grid-template-columns: 1fr var(--lw) 1fr;
+  align-items: center;
+  gap: clamp(16px, 2.6vw, 40px);
+}
+
+.laptop {
+  width: var(--lw);
+  position: relative;
+  perspective: 2400px;
+  perspective-origin: 50% -40%;
+  /* Shut, the laptop is tipped towards you so its lid (stickers and all) faces you; it turns
+     upright as it opens. */
+  --tip: calc((1 - var(--open)) * 1);
+  transform: perspective(1800px) translateY(calc(var(--tip) * -44%)) rotateX(calc(var(--tip) * -50deg)) scale(calc(.92 + var(--open) * .08));
+  transform-style: preserve-3d;
+}
+.lid {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.56;
+  transform-origin: 50% 100%;
+  /* Shut, the lid lies flat towards you (its back showing); open, it stands nearly upright. */
+  transform: rotateX(calc(-96deg + var(--open) * 100deg));
+  transform-style: preserve-3d;
+  z-index: 2;
+}
+.lid-front, .lid-back {
+  position: absolute; inset: 0;
+  border-radius: calc(var(--lw) * .028);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.lid-front {
+  background: #0b0b0e;
+  padding: calc(var(--lw) * .02) calc(var(--lw) * .02) calc(var(--lw) * .028);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.12), inset 0 1px 0 rgba(255,255,255,.18);
+}
+.lid-back {
+  transform: rotateX(180deg);
+  background: linear-gradient(175deg, #3b3d45, #24252b 60%, #1b1c21);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.1);
+  display: grid; place-items: center;
+}
+/* A small Ufolio saucer on the lid, lit faintly. */
+.lid-mark {
+  width: 15%; aspect-ratio: 2.4;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 30%, rgba(255,255,255,.28), rgba(255,255,255,.08) 60%, transparent 70%);
+  box-shadow: 0 -10px 0 -6px rgba(255,255,255,.12);
+}
+.screen {
+  position: relative;
+  width: 100%; height: 100%;
+  border-radius: calc(var(--lw) * .012);
+  overflow: hidden;
+  background: #000;
+}
+.hole { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.notch {
+  position: absolute; top: 0; left: 50%;
+  width: 15%; height: 3.6%;
+  transform: translateX(-50%);
+  background: #0b0b0e;
+  border-radius: 0 0 8px 8px;
+}
+
+.deck {
+  position: relative;
+  width: 112%; margin-left: -6%;
+  height: calc(var(--lw) * .42);
+  margin-top: -1px;
+  clip-path: polygon(5.5% 0, 94.5% 0, 100% 96%, 99% 100%, 1% 100%, 0 96%);
+  background: linear-gradient(180deg, #3a3c44 0%, #2a2b31 18%, #232429 100%);
+  z-index: 1;
+}
+.keys {
+  position: absolute; left: 21%; right: 21%; top: 7%; height: 40%;
+  clip-path: polygon(1.5% 0, 98.5% 0, 100% 100%, 0 100%);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(100% / 14 - 2px), #0b0b0d calc(100% / 14 - 2px) calc(100% / 14)),
+    repeating-linear-gradient(180deg, transparent 0 calc(100% / 6 - 2px), #0b0b0d calc(100% / 6 - 2px) calc(100% / 6)),
+    linear-gradient(#1e1f24, #18191d);
+  border-radius: 4px;
+}
+.pad {
+  position: absolute; left: 34%; right: 34%; top: 54%; bottom: 9%;
+  clip-path: polygon(2% 0, 98% 0, 100% 100%, 0 100%);
+  background: linear-gradient(#2b2c32, #26272c);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.07);
+  border-radius: 6px;
+}
+/* The screen's glow on the keyboard. */
+.screen-light {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 70% at 50% 0%, rgba(255,214,170,.28), rgba(160,130,255,.1) 50%, transparent 80%);
+  opacity: calc(var(--open) * var(--lit));
+  mix-blend-mode: screen;
+}
+
+/* ---------- The features ---------- */
+.hz-features { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(10px, 1.8vh, 18px); }
+.hz-card {
+  --k: 0;   /* 0 inside the screen, 1 in place (horizon.js) */
+  --dx: 0px; --dy: 0px;
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: linear-gradient(160deg, rgba(255,255,255,.1), rgba(255,255,255,.04));
+  border: 1px solid rgba(255,255,255,.12);
+  box-shadow: 0 1px 0 rgba(255,255,255,.08) inset, 0 18px 40px rgba(0,0,0,.35);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  opacity: var(--k);
+  transform: translate(calc(var(--dx) * (1 - var(--k))), calc(var(--dy) * (1 - var(--k)))) scale(calc(.25 + var(--k) * .75));
+  will-change: transform, opacity;
+}
+.hz-card h3 { font-size: 16px; letter-spacing: -0.02em; color: #fff; }
+.hz-card p { font-size: 13.5px; line-height: 1.35; color: #b7b2d3; margin-top: 2px; }
+.hz-ico {
+  flex: none; width: 34px; height: 34px; border-radius: 10px;
+  display: grid; place-items: center;
+  background: var(--c); box-shadow: 0 4px 14px color-mix(in srgb, var(--c) 45%, transparent);
+}
+.hz-ico svg { width: 19px; height: 19px; fill: none; stroke: #fff; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.i-violet { --c: #7c4dff; } .i-teal { --c: #20a99c; } .i-green { --c: #3cb54a; } .i-blue { --c: #2f7cf6; }
+.i-orange { --c: #f08a24; } .i-pink { --c: #e0457b; } .i-indigo { --c: #5b5bd6; } .i-glass { --c: #8b8fa8; }
+
+/* Narrow windows: the laptop on top, the features in two columns beneath it. */
+@media (max-width: 900px) {
+  .horizon { height: 420vh; }
+  .hz-scene {
+    --lw: min(88vw, calc((100svh - 430px) * .92), 520px);
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: "laptop laptop" "left right";
+    justify-items: center;
+    row-gap: 18px;
+  }
+  .laptop { grid-area: laptop; }
+  .hz-left { grid-area: left; } .hz-right { grid-area: right; }
+  .hz-features { gap: 8px; width: 100%; }
+  .hz-card { padding: 8px 10px; gap: 8px; border-radius: 13px; align-items: center; }
+  .hz-card p { display: none; }
+  .hz-card h3 { font-size: 13.5px; }
+  .hz-ico { width: 26px; height: 26px; border-radius: 8px; }
+  .hz-ico svg { width: 15px; height: 15px; }
+  .hz-head h2 { font-size: clamp(30px, 8vw, 44px); }
+}
+
+/* Reduce Motion: no pinning, nothing moving; the finished scene. */
+@media (prefers-reduced-motion: reduce) {
+  .horizon { height: auto; --open: 1; --lit: 1; --head: 1; }
+  .hz-stage { position: relative; height: auto; min-height: 100svh; padding: 96px 0 72px; }
+  .hz-card { --k: 1; }
+}
+
+/* ---------- Stickers on the lid ---------- */
+.lid-back { overflow: hidden; font-size: calc(var(--lw) * .034); }
+.lid-mark { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.sticker {
+  position: absolute;
+  border: calc(var(--lw) * .006) solid #fff;
+  box-shadow: 0 2px 5px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.35);
+  font-weight: 800; letter-spacing: -0.02em; line-height: 1;
+  white-space: nowrap;
+}
+.st-icon { left: 9%; top: 12%; width: 21%; border-radius: 22%; transform: rotate(-9deg); background: #fff; }
+.st-word {
+  right: 9%; top: 15%; padding: .45em .8em .5em; border-radius: 999px;
+  background: linear-gradient(180deg, #2a1d5c, #160f36);
+  color: #8ef07a; font-size: 1.45em; letter-spacing: -0.03em;
+  text-shadow: 0 0 .35em rgba(142,240,122,.7);
+  transform: rotate(7deg);
+}
+.st-ads {
+  left: 41%; top: 52%; width: 17%; aspect-ratio: 1; border-radius: 50%;
+  display: grid; place-content: center; text-align: center;
+  background: radial-gradient(circle at 35% 30%, #9b78ff, #5a2fd0);
+  color: #fff; font-size: .8em; text-transform: uppercase; letter-spacing: .08em;
+  transform: rotate(-13deg);
+}
+.st-ads b { display: block; font-size: 2.6em; letter-spacing: -0.04em; line-height: .9; }
+.st-brake {
+  left: 7%; bottom: 13%; padding: .55em .75em; border-radius: .35em;
+  background: #f2c94c; color: #1b1630; font-size: .95em; text-transform: uppercase; letter-spacing: .04em;
+  transform: rotate(5deg);
+}
+.st-alien { right: 13%; bottom: 10%; width: 14%; border: 0; box-shadow: none; overflow: visible;
+  filter: drop-shadow(0 0 0 #fff) drop-shadow(0 0 calc(var(--lw) * .006) #fff) drop-shadow(0 2px 4px rgba(0,0,0,.5));
+  transform: rotate(12deg); }
+.st-star {
+  right: 33%; top: 30%; width: 7%; aspect-ratio: 1; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #20a99c; color: #fff; font-size: .9em; border-width: calc(var(--lw) * .004);
+  transform: rotate(-6deg);
+}
