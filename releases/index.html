@@ -64,7 +64,7 @@
 <footer class="footer">
   <div class="wrap footer-inner">
     <div class="brand"><img src="../assets/favicon.png" alt="" width="22" height="22"><span>Ufolio</span></div>
-    <nav aria-label="Footer"><a href="https://github.com/xchancrossings-beep/Ufolio2">Source code</a><a href="https://github.com/xchancrossings-beep/Ufolio2/releases">Downloads</a></nav>
+    <nav aria-label="Footer"><a href="https://github.com/Ufolio/Ufolio2">Source code</a><a href="https://github.com/Ufolio/Ufolio2/releases">Downloads</a></nav>
     <p>© 2026 Ufolio. Free software under the GNU GPL v3. This site uses no cookies and no trackers.</p>
   </div>
 </footer>
@@ -79,18 +79,18 @@
   // When each version came out: GitHub's record of the release (versions from before Ufolio moved
   // to this GitHub account have none, and simply show no date).
   const dates = {};
-  const datesLoaded = fetch('https://api.github.com/repos/xchancrossings-beep/Ufolio2/releases?per_page=100')
+  const datesLoaded = fetch('https://api.github.com/repos/Ufolio/Ufolio2/releases?per_page=100')
     .then(r => r.ok ? r.json() : [])
     .then(list => list.forEach(r => { if (r.tag_name && r.published_at) dates[r.tag_name.replace(/^v/, '')] = r.published_at; }))
     .catch(() => {});
   const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
   let text;
   try {
-    const r = await fetch('https://raw.githubusercontent.com/xchancrossings-beep/Ufolio2/main/CHANGELOG.md', { cache: 'no-cache' });
+    const r = await fetch('https://raw.githubusercontent.com/Ufolio/Ufolio2/main/CHANGELOG.md', { cache: 'no-cache' });
     if (!r.ok) throw new Error(r.status);
     text = await r.text();
   } catch (e) {
-    status.innerHTML = 'Couldn’t load the release notes. <a class="accent" href="https://github.com/xchancrossings-beep/Ufolio2/blob/main/CHANGELOG.md">Read them on GitHub</a>.';
+    status.innerHTML = 'Couldn’t load the release notes. <a class="accent" href="https://github.com/Ufolio/Ufolio2/blob/main/CHANGELOG.md">Read them on GitHub</a>.';
     return;
   }
   const versions = [];
