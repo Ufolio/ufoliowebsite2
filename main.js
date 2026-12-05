@@ -33,6 +33,15 @@
     requestAnimationFrame(step);
   }
 
+  // The top bar is clear over the top of the hero, and solid once you scroll.
+  const nav = document.querySelector('.nav.over-hero');
+  if (nav && 'IntersectionObserver' in window) {
+    const marker = document.createElement('div');
+    marker.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:80px;pointer-events:none';
+    document.body.prepend(marker);
+    new IntersectionObserver(([e]) => nav.classList.toggle('over-hero', e.isIntersecting)).observe(marker);
+  }
+
   // Update channel picker (a demo of the one in Settings).
   const channels = {
     stable: { detail: 'Finished releases only. Recommended for everyday browsing.', version: 'Ufolio v0.59.0-stable1' },
