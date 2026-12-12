@@ -660,9 +660,9 @@ p { margin: 0; }
 .nav.over-hero .btn-small { background: #fff; color: #0b0820; }
 body { padding-top: 64px; }
 body:has(.hero) { padding-top: 0; }
-.hero { padding-top: 190px; }
-.mothership { top: 70px; }
-section[id] { scroll-margin-top: 64px; }
+.hero { padding-top: 224px; }
+.mothership { top: 104px; }
+section[id] { scroll-margin-top: 98px; }
 
 /* ---------- The browser window, in the new Ufolio design ---------- */
 .window {
@@ -693,10 +693,20 @@ section[id] { scroll-margin-top: 64px; }
 @media (max-width: 734px) {
   .nav-inner { grid-template-columns: 1fr auto; }
   .nav .nav-links { display: none; }
-  .hero { padding-top: 150px; }
+  .hero { padding-top: 184px; }
   .window-bar .cluster:nth-of-type(1), .window-bar .cluster:last-child { display: none; }
   .window-bar .address { padding: 0 40px 0 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .segmented::after, .card.surface, .nav { transition: none; }
 }
+
+/* The strip above the top bar announcing Ufolio 5 (34px: the hero, the mothership and
+   section scrolling all sit 34px lower for it). */
+.coming-soon { height: 34px; margin: 0; display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 0 16px; font-size: 13px; color: var(--text-2); background: var(--green-soft);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.coming-soon b { color: var(--text); font-weight: 600; }
+.coming-soon .dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: #6bdb5c; box-shadow: 0 0 8px #6bdb5c; }
+.nav.over-hero .coming-soon { background: rgba(107,219,92,.12); color: rgba(255,255,255,.72); }
+.nav.over-hero .coming-soon b { color: #fff; }
