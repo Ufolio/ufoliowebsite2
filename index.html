@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ufolio — The small, fast Mac browser with an ad blocker at its core</title>
-  <meta name="description" content="Ufolio is a native Mac browser built on WebKit. A 9 MB download, about 60 MB of memory, and Force Field: ads and trackers stopped before they load, YouTube included. Free and open source.">
+  <meta name="description" content="Ufolio is a native Mac browser built on WebKit. A 4 MB app, about 60 MB of memory, and Force Field: ads and trackers stopped before they load, YouTube included. Free and open source.">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://ufoliobrowser.com/">
@@ -44,7 +44,7 @@
   <section class="hero">
     <div class="sky" aria-hidden="true"><i class="stars s-a"></i><i class="stars s-b"></i><i class="stars s-c"></i></div>
     <svg class="mothership" viewBox="0 0 400 520" aria-hidden="true">
-      <defs><linearGradient id="beam-fade" x1="0" y1="96" x2="0" y2="520" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#36b3a8"/><stop offset=".55" stop-color="#36b3a8" stop-opacity=".55"/><stop offset="1" stop-color="#36b3a8" stop-opacity="0"/></linearGradient></defs>
+      <defs><linearGradient id="beam-fade" x1="0" y1="96" x2="0" y2="520" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6bdb5c"/><stop offset=".55" stop-color="#6bdb5c" stop-opacity=".55"/><stop offset="1" stop-color="#36b3a8" stop-opacity="0"/></linearGradient></defs>
       <polygon class="beam" points="168,96 232,96 340,520 60,520"/>
       <g class="abductees">
         <g class="ad ad1"><rect x="-22" y="-14" width="44" height="28" rx="6"/><text y="4">AD</text></g>
@@ -70,7 +70,7 @@
       </g>
     </svg>
     <div class="wrap hero-copy">
-      <a class="pill" href="#burner-email"><span class="dot"></span>New in beta · Cloak</a>
+      <a class="pill" href="#features"><span class="dot"></span>New · Ufolio 5, rebuilt from the ground up</a>
       <h1 class="display">Small but mighty.<br><span class="accent">Seriously fast.</span></h1>
       <p class="lede">A native Mac browser built on WebKit, with an ad blocker at its core.
         Light enough to sip memory, powerful enough for 250 open tabs.</p>
@@ -131,7 +131,7 @@
   <!-- Numbers -->
   <section class="stats">
     <div class="wrap stats-grid">
-      <div class="stat"><strong>9<small>MB</small></strong><span>download, for Apple Silicon and Intel</span></div>
+      <div class="stat"><strong>4<small>MB</small></strong><span>app, for Apple Silicon and Intel</span></div>
       <div class="stat"><strong>60<small>MB</small></strong><span>of memory for the app itself</span></div>
       <div class="stat"><strong>250</strong><span>open tabs, still light on RAM</span></div>
       <div class="stat"><strong>0</strong><span>ads before your video plays</span></div>
@@ -149,11 +149,12 @@
       <div class="copy">
         <p class="eyebrow"><span class="case">File 01</span>Warp speed</p>
         <h2>Pages load<br>before you click.</h2>
-        <p>Head Start loads the page you're heading to (the address you're typing, the suggestion
-          you've highlighted, the link under your cursor) so it's ready the moment you click.</p>
+        <p>Head Start learns the sites you visit most and has them loaded before you ask. Your first
+          favourites are ready the moment Ufolio opens, and the page you're typing starts loading
+          before you press Return.</p>
         <ul class="ticks">
           <li>Apple's own WebKit engine, tuned for the Mac</li>
-          <li>Your first site ready the moment Ufolio opens</li>
+          <li>Your most-visited sites, preloaded</li>
           <li>Back and Forward are instant</li>
           <li>Tabs you're not using hand their memory back</li>
         </ul>
@@ -172,10 +173,7 @@
             <span class="lane-time accent">Ready</span>
           </div>
         </div>
-        <p class="panel-note">Illustrative. With Head Start the page has been fetching since you pointed at the link.</p>
-        <div class="modes">
-          <span>Automatic</span><span class="on">Performance</span><span>Balanced</span><span>Battery Saver</span><span>Eco</span>
-        </div>
+        <p class="panel-note">Illustrative. With Head Start the page has been loading since before you asked for it.</p>
       </div>
     </div>
   </section>
@@ -225,7 +223,7 @@
         </article>
         <article class="surface ff-card">
           <h3>One click to lower it.</h3>
-          <p>Standard, Strict or Off, set per site whenever you need to.</p>
+          <p>Turn Force Field down or off for one site, right from the toolbar.</p>
         </article>
         <article class="surface ff-card">
           <h3>Always recharged.</h3>
@@ -271,8 +269,8 @@
         </article>
         <article class="card surface">
           <div class="icon i-blue"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
-          <h3>A password vault</h3>
-          <p>AES-256 encrypted, filled only on the exact site it belongs to, after Touch ID.</p>
+          <h3>Private Browsing</h3>
+          <p>Windows that keep no history and no cookies, with their own search engine if you like.</p>
         </article>
         <article class="card surface">
           <div class="icon i-orange"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="5"/></svg></div>
@@ -281,13 +279,13 @@
         </article>
         <article class="card surface">
           <div class="icon i-pink"><svg viewBox="0 0 24 24"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><path d="M4 4l16 16"/></svg></div>
-          <h3>Stealth windows</h3>
-          <p>Leave no trace. Forget This Site wipes everything one site stored, in one go, and Forget when closed signs you out of a site as soon as you close it.</p>
+          <h3>Forget a site</h3>
+          <p>Shred everything one site stored in one go, or have Ufolio forget a site the moment you close it.</p>
         </article>
         <article class="card surface">
           <div class="icon i-teal"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 14.5c3 0 6 1.5 6 4.5"/></svg></div>
           <h3>Profiles</h3>
-          <p>Separate cookies and sign-ins, so two accounts can share one site.</p>
+          <p>Work and Personal, each with its own history, bookmarks, cookies and sign-ins.</p>
         </article>
       </div>
     </div>
@@ -302,60 +300,38 @@
       </div>
       <div class="bento">
         <article class="tile t-wide t-purple">
-          <h3>Command Palette</h3>
-          <p>One box for tabs, commands, bookmarks and history.</p>
-          <div class="palette" aria-hidden="true">
-            <div class="palette-input"><kbd>⌘K</kbd> split</div>
-            <div class="palette-row on"><span class="pi"></span>Open in Split View</div>
-            <div class="palette-row"><span class="pi"></span>Split tabs into a new Orbit</div>
-          </div>
-        </article>
-        <article class="tile surface">
-          <h3>Split View</h3>
-          <p>Two pages side by side. Drag a link across to open it there.</p>
+          <h3>Made to feel at home</h3>
+          <p>A site's own colour fills the toolbar behind its glass, and tabs sit along the top or down the side, the way you like them.</p>
           <div class="split-art" aria-hidden="true"><i></i><i></i></div>
         </article>
         <article class="tile surface">
-          <h3>Orbits</h3>
-          <p>Work, Personal and more, each with its own tabs.</p>
-          <div class="orbit-art" aria-hidden="true"><i></i><i></i><i></i></div>
+          <h3>Quick Website Search</h3>
+          <p>Type “wikipedia mac” to search Wikipedia straight from the address bar.</p>
         </article>
         <article class="tile surface">
-          <h3>Link Preview</h3>
-          <p>⌥-click a link to peek without leaving your page.</p>
-        </article>
-        <article class="tile surface">
-          <h3>Extensions</h3>
-          <p>Runs Chrome and Safari extensions on macOS 15.4 or later.</p>
+          <h3>Reopen anything</h3>
+          <p>Closed a tab too soon? ⌘⇧T brings it back, page history and all.</p>
         </article>
         <article class="tile t-wide t-green">
           <h3>Tabs that rest</h3>
-          <p>Tab Sleep and Memory Saver hand memory back from tabs you’re not using. Every tab wakes exactly where you left it, history and all.</p>
+          <p>Tabs you're not using sleep and hand their memory back, and ones you haven't looked at in a while can close themselves. Every tab wakes exactly where you left it.</p>
           <div class="mem" aria-hidden="true">
             <div class="mem-row"><span>Active</span><div><i style="--w:72%"></i></div></div>
             <div class="mem-row"><span>Resting</span><div><i style="--w:18%"></i></div></div>
             <div class="mem-row"><span>Hibernating</span><div><i style="--w:4%"></i></div></div>
           </div>
         </article>
-        <article class="tile t-wide t-green" id="burner-email">
-          <h3>Cloak</h3>
-          <p>Signing up somewhere you don’t quite trust? Beam down a throwaway address in one click, catch the confirmation code in its inbox right inside Ufolio, then burn it before the spam mothership can lock on. Your real inbox stays off the radar. Free.</p>
-        </article>
         <article class="tile t-wide t-purple">
           <h3>Ufolio Sync</h3>
           <p>Bookmarks, history, open tabs and settings on every Mac you use, through your own iCloud Drive. No account to make, and nothing touches our servers.</p>
         </article>
-        <article class="tile t-wide surface">
-          <h3>A calm start page</h3>
-          <p>A friendly greeting with how many ads Ufolio has blocked so far, then your favourites, suggestions from the sites you visit most, and recently closed tabs. Nothing else.</p>
-        </article>
         <article class="tile surface">
           <h3>Favourites, ready ahead</h3>
-          <p>Head Start fetches your favourite sites after launch, so they open straight away.</p>
+          <p>Head Start loads your first six favourites after launch, so they open straight away.</p>
         </article>
         <article class="tile surface">
-          <h3>Instant Translate</h3>
-          <p>Pages in other languages translate as they load, entirely on your Mac.</p>
+          <h3>A calm start page</h3>
+          <p>A friendly greeting with how many ads Ufolio has blocked so far, then your favourites, suggestions from the sites you visit most, and recently closed tabs. Nothing else.</p>
         </article>
         <article class="tile surface">
           <h3>Picture in Picture</h3>
@@ -363,11 +339,7 @@
         </article>
         <article class="tile surface">
           <h3>Send to iPhone</h3>
-          <p>AirDrop, the Share menu or a QR code.</p>
-        </article>
-        <article class="tile surface">
-          <h3>Easy move</h3>
-          <p>Bring bookmarks from Safari, Chrome, Arc, Brave, Edge, Vivaldi or Firefox.</p>
+          <p>AirDrop or the Share menu, from the toolbar.</p>
         </article>
       </div>
     </div>
@@ -392,7 +364,7 @@
         <p class="channel-detail" id="channel-detail">Finished releases only. Recommended for everyday browsing.</p>
         <div class="version-row surface">
           <img src="assets/favicon.png" alt="" width="40" height="40">
-          <div><b id="channel-version">Ufolio v0.61.1-stable2</b><span>Up to date</span></div>
+          <div><b id="channel-version">Ufolio 5.0</b><span>Up to date</span></div>
         </div>
       </div>
     </div>
@@ -407,7 +379,7 @@
       <div class="cta-row">
         <a class="btn btn-primary btn-large" href="https://github.com/Ufolio/Ufolio2/releases/latest">Download Ufolio for Mac</a>
       </div>
-      <p class="meta">macOS 15 Sequoia or later · Apple Silicon &amp; Intel · 9 MB</p>
+      <p class="meta">macOS 15 Sequoia or later · Apple Silicon &amp; Intel · 4 MB</p>
       <ol class="steps">
         <li class="surface"><b>1</b><span>Open the downloaded DMG.</span></li>
         <li class="surface"><b>2</b><span>Drag Ufolio onto Applications.</span></li>

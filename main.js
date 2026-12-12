@@ -44,8 +44,8 @@
 
   // Update channel picker (a demo of the one in Settings).
   const channels = {
-    stable: { detail: 'Finished releases only. Recommended for everyday browsing.', version: 'Ufolio v0.62.0-stable1' },
-    beta: { detail: 'New versions early, before everyone else. They may have rough edges, and if one won’t start, Ufolio offers to go back.', version: 'Ufolio v0.63.0-beta1' },
+    stable: { detail: 'Finished releases only. Recommended for everyday browsing.', version: 'Ufolio 5.0' },
+    beta: { detail: 'New versions early, before everyone else. They may have rough edges, and if one won’t start, Ufolio offers to go back.', version: 'Ufolio 5.1 beta 1' },
   };
   const buttons = document.querySelectorAll('.segmented button');
   const detail = document.getElementById('channel-detail');
@@ -55,4 +55,53 @@
     const c = channels[btn.dataset.channel];
     if (c) { detail.textContent = c.detail; version.textContent = c.version; }
   }));
+
+  // Easter eggs. Nothing here is needed, and all of it stays put with Reduce Motion on.
+
+  // A word for anyone opening the developer tools.
+  console.log('%c   ___\n__/_o_\\__\n\\_______/   Take me to your source code.\n  /  |  \\   github.com/Ufolio/Ufolio2',
+              'color:#6bdb5c;font:13px/1.3 ui-monospace,Menlo,monospace');
+
+  // A speech bubble that floats up and fades.
+  const say = (text, x, y) => {
+    const b = document.createElement('div');
+    b.className = 'egg-bubble';
+    b.textContent = text;
+    b.style.left = x + 'px'; b.style.top = y + 'px';
+    document.body.append(b);
+    setTimeout(() => b.remove(), 2600);
+  };
+
+  // Click the little green man five times.
+  const alien = document.querySelector('.mothership .alien-head');
+  const lines = ['Hello, Earthling.', 'Please stop poking me.', 'I come in peace.', 'Take me to your browser.', '…we only abduct ads.'];
+  let pokes = 0;
+  if (alien) {
+    alien.style.cursor = 'pointer';
+    alien.style.pointerEvents = 'auto';
+    alien.addEventListener('click', e => {
+      pokes += 1;
+      if (pokes % 5 === 0) say(lines[(pokes / 5 - 1) % lines.length], e.pageX, e.pageY - 40);
+    });
+  }
+
+  // The Konami code beams the headline up into the mothership.
+  const code = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+  let at = 0;
+  document.addEventListener('keydown', e => {
+    at = e.key === code[at] ? at + 1 : (e.key === code[0] ? 1 : 0);
+    if (at < code.length) return;
+    at = 0;
+    const h1 = document.querySelector('.hero h1');
+    if (!h1 || h1.classList.contains('abducted')) return;
+    if (reduce) { say('Close encounter logged.', innerWidth / 2 - 90, scrollY + 120); return; }
+    h1.classList.add('abducted');
+    setTimeout(() => h1.classList.remove('abducted'), 4200);
+  });
+
+  // The footer answers back.
+  const eot = document.querySelector('.eot');
+  if (eot) {
+    eot.addEventListener('click', () => { eot.textContent = eot.dataset.reply ? 'End of transmission.' : 'We come in peace. 👽'; eot.dataset.reply = eot.dataset.reply ? '' : '1'; });
+  }
 })();
