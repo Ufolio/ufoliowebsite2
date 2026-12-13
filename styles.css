@@ -466,7 +466,7 @@ p { margin: 0; }
 /* The mothership, beaming ads up out of the page. */
 .mothership { position: absolute; z-index: 1; left: 50%; top: 70px; width: 400px; height: 520px; margin-left: -200px; pointer-events: none; overflow: visible; }
 .mothership .craft { animation: hover 6s ease-in-out infinite; }
-.beam { fill: url(#beam-fade); opacity: .2; animation: beam 6s ease-in-out infinite; transform-origin: 200px 96px; }
+.beam { fill: url(#beam-fade); opacity: .2; filter: blur(5px); animation: beam 6s ease-in-out infinite; transform-origin: 200px 96px; }
 @keyframes beam { 0%,100% { opacity: .16; } 50% { opacity: .26; } }
 .dome { fill: #9ff0e2; opacity: .35; }
 .alien-head { fill: #6bdb5c; }
@@ -705,9 +705,9 @@ section[id] { scroll-margin-top: 64px; }
 /* Where the mothership's beam meets the browser window: a soft pool of light on its top edge,
    breathing with the beam, so the ads it lifts come out of the page. */
 .hero .wrap.wide { position: relative; }
-.beam-land { position: absolute; z-index: 3; left: 50%; top: -18px; width: 460px; height: 120px; margin-left: -230px;
-  pointer-events: none; mix-blend-mode: screen;
-  background: radial-gradient(50% 40% at 50% 30%, rgba(107,219,92,.32), rgba(54,179,168,.12) 60%, transparent 75%);
+.beam-land { position: absolute; z-index: 1; left: 50%; top: -60px; width: 520px; height: 60px; margin-left: -260px;
+  pointer-events: none;
+  background: radial-gradient(50% 100% at 50% 100%, rgba(107,219,92,.28), rgba(54,179,168,.1) 55%, transparent 80%);
   animation: beam-land 6s ease-in-out infinite; }
 @keyframes beam-land { 0%,100% { opacity: .65; } 50% { opacity: 1; } }
 
@@ -771,3 +771,6 @@ section[id] { scroll-margin-top: 64px; }
 @media (prefers-reduced-motion: reduce) {
   .cd-digits > i, .cd-lights i { animation: none; }
 }
+
+/* The window stands in front of the beam: the light pools on its top edge and never crosses it. */
+.hero .window { position: relative; z-index: 2; }
