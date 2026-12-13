@@ -49,6 +49,29 @@
     .catch(() => {});
   findDownload();
 
+  // The mothership's beam reaches all the way down to the browser window, and the ads it lifts
+  // rise out of the window's top edge (measured, so it holds at any width).
+  const ship = document.querySelector('.mothership');
+  const landing = document.querySelector('.hero .window');
+  if (ship && landing) {
+    const beam = ship.querySelector('.beam');
+    const fade = ship.querySelector('#beam-fade');
+    const reach = () => {
+      const scale = ship.getBoundingClientRect().width / 400;   // viewBox units per pixel
+      if (!scale) return;
+      const h = Math.max(520, Math.round((landing.getBoundingClientRect().top - ship.getBoundingClientRect().top) / scale) + 6);
+      const half = Math.min(230, 70 + (h - 96) * 0.33);      // the cone widens as it falls
+      ship.setAttribute('viewBox', `0 0 400 ${h}`);
+      ship.style.height = `${h * scale}px`;
+      beam.setAttribute('points', `168,96 232,96 ${200 + half},${h} ${200 - half},${h}`);
+      fade.setAttribute('y2', h);
+      ship.style.setProperty('--lift-from', `${h - 24}px`);
+    };
+    reach();
+    addEventListener('resize', reach);
+    if (document.fonts) document.fonts.ready.then(reach);
+  }
+
   // The countdown to the Ufolio 5 beta, in the mothership's beam. At zero it lands, and the
   // download buttons look again for the new disk image.
   const countdown = document.querySelector('.countdown');
