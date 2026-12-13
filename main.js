@@ -34,7 +34,7 @@
 
   // Download buttons go straight to the newest Ufolio's disk image (betas included), and say
   // which version it is. Without an answer from GitHub they keep the link written in the page.
-  fetch('https://api.github.com/repos/Ufolio/Ufolio2/releases?per_page=10')
+  const findDownload = () => fetch('https://api.github.com/repos/Ufolio/Ufolio2/releases?per_page=10', { cache: 'no-cache' })
     .then(r => r.ok ? r.json() : [])
     .then(list => {
       const release = list.find(r => !r.draft && r.assets.some(a => a.name.endsWith('.dmg')));
@@ -47,6 +47,46 @@
       document.querySelectorAll('.js-size').forEach(s => s.remove());   // said already, exactly
     })
     .catch(() => {});
+  findDownload();
+
+  // The countdown to the Ufolio 5 beta, in the mothership's beam. At zero it lands, and the
+  // download buttons look again for the new disk image.
+  const countdown = document.querySelector('.countdown');
+  if (countdown) {
+    const at = Date.parse(countdown.dataset.at);
+    const parts = { h: countdown.querySelector('[data-part="h"]'), m: countdown.querySelector('[data-part="m"]'), s: countdown.querySelector('[data-part="s"]') };
+    const hull = countdown.querySelector('.cd-hull');
+    const caption = countdown.querySelector('.cd-caption');
+    const pad = n => String(n).padStart(2, '0');
+    let timer = 0, lastMinute = -1;
+    const land = () => {
+      countdown.classList.add('landed');
+      countdown.querySelector('.cd-digits').hidden = true;
+      countdown.querySelector('.cd-landed').hidden = false;
+      hull.removeAttribute('role');
+      hull.setAttribute('aria-label', 'The Ufolio 5 beta has landed');
+      caption.textContent = 'The Ufolio 5 beta is here';
+    };
+    const tick = () => {
+      const left = Math.max(0, Math.round((at - Date.now()) / 1000));
+      if (left === 0) {
+        clearInterval(timer);
+        land();
+        findDownload();
+        setTimeout(findDownload, 60000);   // GitHub may take a minute to show the new release
+        return;
+      }
+      const h = Math.floor(left / 3600), m = Math.floor(left % 3600 / 60), s = left % 60;
+      parts.h.textContent = pad(h); parts.m.textContent = pad(m); parts.s.textContent = pad(s);
+      // Screen readers hear it once a minute, not every second.
+      if (m !== lastMinute) {
+        lastMinute = m;
+        hull.setAttribute('aria-label', `${h} hours and ${m} minutes until the Ufolio 5 beta lands`);
+      }
+    };
+    if (Number.isNaN(at) || at <= Date.now()) land();
+    else { tick(); timer = setInterval(tick, 1000); }
+  }
 
   // The top bar is clear over the top of the hero, and solid once you scroll.
   const nav = document.querySelector('.nav.over-hero');
