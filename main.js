@@ -1,11 +1,10 @@
-// Ufolio website: gentle reveals, the speed bars, the ad counter and the channel picker.
-// No cookies, no analytics, nothing sent anywhere.
+// Ufolio website: the speed bars, the ad counter, the download button and the channel picker.
+// No cookies and no analytics. The download button asks GitHub which version is newest.
 (() => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Sections fade up as they scroll into view; bars inside them fill.
-  const targets = document.querySelectorAll('.section .center-head, .split > *, .ff-card, .card, .tile, .steps, .stats-grid');
-  targets.forEach(el => el.classList.add('reveal'));
+  // The speed and memory bars fill as they come into view (everything else is simply there).
+  const targets = document.querySelectorAll('.race, .mem');
   if ('IntersectionObserver' in window && !reduce) {
     const io = new IntersectionObserver(entries => {
       for (const e of entries) {
@@ -32,6 +31,22 @@
     counter.textContent = '0';
     requestAnimationFrame(step);
   }
+
+  // Download buttons go straight to the newest Ufolio's disk image (betas included), and say
+  // which version it is. Without an answer from GitHub they open the Releases page instead.
+  fetch('https://api.github.com/repos/Ufolio/Ufolio2/releases?per_page=10')
+    .then(r => r.ok ? r.json() : [])
+    .then(list => {
+      const release = list.find(r => !r.draft && r.assets.some(a => a.name.endsWith('.dmg')));
+      if (!release) return;
+      const dmg = release.assets.find(a => a.name.endsWith('.dmg'));
+      const name = release.tag_name.replace(/^v/, '').replace(/-beta\.(\d+)/, ' beta $1');
+      const mb = Math.max(1, Math.round(dmg.size / 1048576));
+      document.querySelectorAll('.js-download').forEach(a => { a.href = dmg.browser_download_url; });
+      document.querySelectorAll('.js-version').forEach(s => { s.textContent = `Ufolio ${name} · ${mb} MB · `; });
+      document.querySelectorAll('.js-size').forEach(s => s.remove());   // said already, exactly
+    })
+    .catch(() => {});
 
   // The top bar is clear over the top of the hero, and solid once you scroll.
   const nav = document.querySelector('.nav.over-hero');

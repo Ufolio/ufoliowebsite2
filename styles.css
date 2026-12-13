@@ -385,10 +385,6 @@ p { margin: 0; }
 .footer nav a:hover { color: var(--text); }
 .footer p { grid-column: 1 / -1; }
 
-/* ---------- Reveal on scroll ---------- */
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1); }
-.reveal.in-view { opacity: 1; transform: none; }
-
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
   .split { grid-template-columns: 1fr; gap: 48px; }
@@ -432,7 +428,6 @@ p { margin: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .reveal { opacity: 1; transform: none; }
   .bar, .mem-row i { width: var(--w); }
 }
 
@@ -679,7 +674,7 @@ section[id] { scroll-margin-top: 64px; }
 @media (max-width: 734px) {
   .nav-inner { grid-template-columns: 1fr auto; }
   .nav .nav-links { display: none; }
-  .hero { padding-top: 150px; }
+  .hero { padding-top: 180px; }
   .window-bar .cluster:nth-of-type(1), .window-bar .cluster:last-child { display: none; }
   .window-bar .address { padding: 0 40px 0 14px; }
 }
@@ -701,3 +696,47 @@ section[id] { scroll-margin-top: 64px; }
 }
 .eot { cursor: default; user-select: none; }
 @media (prefers-reduced-motion: reduce) { .egg-bubble { animation: none; } }
+
+
+/* =====================================================================
+   Ufolio 5: the beam lands on the window, and the cargo manifest.
+   ===================================================================== */
+/* Where the mothership's beam meets the browser window: a soft pool of light on its top edge,
+   breathing with the beam, so the ads it lifts come out of the page. */
+.hero .wrap.wide { position: relative; }
+.beam-land { position: absolute; z-index: 3; left: 50%; top: -18px; width: 460px; height: 120px; margin-left: -230px;
+  pointer-events: none; mix-blend-mode: screen;
+  background: radial-gradient(50% 40% at 50% 30%, rgba(107,219,92,.32), rgba(54,179,168,.12) 60%, transparent 75%);
+  animation: beam-land 6s ease-in-out infinite; }
+/* The beam's last stretch, from below the headline down onto the window: barely there, so the
+   words it passes behind stay crisp. */
+.beam-reach { position: absolute; z-index: 0; left: 50%; bottom: 100%; width: 520px; height: 360px; margin-left: -260px;
+  margin-bottom: -40px; pointer-events: none; clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%);
+  background: linear-gradient(to bottom, rgba(107,219,92,0), rgba(107,219,92,.07) 55%, rgba(54,179,168,.12));
+  animation: beam-land 6s ease-in-out infinite; }
+@keyframes beam-land { 0%,100% { opacity: .65; } 50% { opacity: 1; } }
+
+/* The manifest: what's new in Ufolio 5, as a ship's list rather than another grid of cards. */
+.manifest { background: var(--space); color: var(--space-text); padding: 112px 0 120px; border-top: 1px solid #1b1540; }
+.manifest-inner { display: grid; grid-template-columns: 5fr 7fr; gap: 72px; align-items: start; }
+.manifest .eyebrow { color: #8ef07f; }
+.manifest h2 { font-size: clamp(40px, 5.2vw, 58px); line-height: 1.04; letter-spacing: -0.045em; font-weight: 800; }
+.manifest-head p:not(.eyebrow) { margin-top: 22px; font-size: 19px; line-height: 1.5; color: var(--space-text-2); max-width: 30em; }
+.manifest-link { display: inline-block; margin-top: 24px; font-weight: 600; color: #8ef07f; }
+.manifest-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.manifest-list { margin: 6px 0 0; border-top: 1px solid #241c4d; }
+.manifest-list > div { display: grid; grid-template-columns: 15em 1fr; gap: 8px 28px; padding: 20px 0; border-bottom: 1px solid #241c4d; }
+.manifest-list dt { font-weight: 700; font-size: 17px; letter-spacing: -0.01em; color: var(--space-text); }
+.manifest-list dd { margin: 0; font-size: 16px; line-height: 1.5; color: var(--space-text-2); }
+.stat strong small.lt { margin: 0 2px 0 0; }
+
+@media (max-width: 960px) {
+  .manifest-inner { grid-template-columns: 1fr; gap: 40px; }
+}
+@media (max-width: 734px) {
+  .manifest { padding: 80px 0 88px; }
+  .manifest-list > div { grid-template-columns: 1fr; gap: 4px; padding: 16px 0; }
+  .beam-land { width: 300px; margin-left: -150px; }
+  .beam-reach { width: 340px; margin-left: -170px; }
+}
+@media (prefers-reduced-motion: reduce) { .beam-land { opacity: .8; } }
