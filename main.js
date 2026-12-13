@@ -33,7 +33,7 @@
   }
 
   // Download buttons go straight to the newest Ufolio's disk image (betas included), and say
-  // which version it is. Without an answer from GitHub they open the Releases page instead.
+  // which version it is. Without an answer from GitHub they keep the link written in the page.
   fetch('https://api.github.com/repos/Ufolio/Ufolio2/releases?per_page=10')
     .then(r => r.ok ? r.json() : [])
     .then(list => {
