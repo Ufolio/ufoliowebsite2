@@ -346,9 +346,24 @@ p { margin: 0; }
 .t-green p { color: var(--text-2); }
 
 
-.split-art { margin-top: auto; padding-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; height: 92px; }
-.split-art i { border-radius: 10px; background: var(--surface-2); border: 2px solid var(--line); }
-.split-art i:first-child { background: var(--accent-soft); border-color: var(--accent); }
+/* Two tiny Ufolio windows: a site's colour in each toolbar; tabs along the top, or down the side. */
+.home-art { margin-top: auto; padding-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.mini { display: flex; flex-direction: column; height: 112px; border-radius: 12px; overflow: hidden;
+  background: #1c1b22; box-shadow: 0 0 0 1px rgba(255,255,255,.14), 0 10px 24px rgba(20,8,60,.35); }
+.mini .m-bar { display: flex; align-items: center; gap: 4px; padding: 0 9px; height: 24px; flex: none;
+  background: linear-gradient(rgba(255,255,255,.16), rgba(255,255,255,.04)), var(--site); }
+.mini .m-bar b { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.55); }
+.mini .m-addr { margin-left: 10px; flex: 1; height: 10px; border-radius: 5px; background: rgba(255,255,255,.3); }
+.mini .m-tabs { display: flex; gap: 5px; padding: 6px 8px 0; }
+.mini .m-tabs span, .mini .m-rail span { height: 8px; border-radius: 4px; background: rgba(255,255,255,.14); }
+.mini .m-tabs span { flex: 1; }
+.mini span.on { background: rgba(255,255,255,.5); }
+.mini .m-body { flex: 1; display: flex; min-height: 0; }
+.mini .m-rail { width: 30%; display: flex; flex-direction: column; gap: 5px; padding: 8px 7px; background: rgba(255,255,255,.04); }
+.mini .m-page { flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 10px; }
+.mini .m-page i { height: 6px; border-radius: 3px; background: rgba(255,255,255,.12); }
+.mini .m-page i:first-child { width: 70%; height: 9px; background: color-mix(in srgb, var(--site) 70%, white); }
+.mini .m-page i:last-child { width: 55%; }
 
 .mem { margin-top: auto; padding-top: 24px; display: grid; gap: 10px; max-width: 480px; }
 .mem-row { display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: 12px; font-size: 14px; font-weight: 600; }
