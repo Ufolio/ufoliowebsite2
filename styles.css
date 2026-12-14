@@ -405,6 +405,7 @@ p { margin: 0; }
   .split { grid-template-columns: 1fr; gap: 48px; }
   .split.reverse .copy { order: 0; }
   .ff-grid, .card-grid, .bento { grid-template-columns: 1fr 1fr; }
+  .card-grid > .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .ff-card.big { grid-column: span 2; grid-row: auto; }
   .page-grid { grid-template-columns: repeat(3, 1fr); }
   .tab:nth-child(n+3) { display: none; }
