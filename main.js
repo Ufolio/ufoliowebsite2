@@ -3,8 +3,8 @@
 (() => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // The speed and memory bars fill as they come into view (everything else is simply there).
-  const targets = document.querySelectorAll('.race, .mem');
+  // The speed bars fill as they come into view (everything else is simply there).
+  const targets = document.querySelectorAll('.race');
   if ('IntersectionObserver' in window && !reduce) {
     const io = new IntersectionObserver(entries => {
       for (const e of entries) {
@@ -49,68 +49,6 @@
     .catch(() => {});
   findDownload();
 
-  // The mothership's beam reaches all the way down to the browser window, and the ads it lifts
-  // rise out of the window's top edge (measured, so it holds at any width).
-  const ship = document.querySelector('.mothership');
-  const landing = document.querySelector('.hero .window');
-  if (ship && landing) {
-    const beam = ship.querySelector('.beam');
-    const fade = ship.querySelector('#beam-fade');
-    const reach = () => {
-      const scale = ship.getBoundingClientRect().width / 400;   // viewBox units per pixel
-      if (!scale) return;
-      const h = Math.max(520, Math.round((landing.getBoundingClientRect().top - ship.getBoundingClientRect().top) / scale) + 6);
-      const half = Math.min(230, 70 + (h - 96) * 0.33);      // the cone widens as it falls
-      ship.setAttribute('viewBox', `0 0 400 ${h}`);
-      ship.style.height = `${h * scale}px`;
-      beam.setAttribute('points', `168,96 232,96 ${200 + half},${h} ${200 - half},${h}`);
-      fade.setAttribute('y2', h);
-      ship.style.setProperty('--lift-from', `${h - 24}px`);
-    };
-    reach();
-    addEventListener('resize', reach);
-    if (document.fonts) document.fonts.ready.then(reach);
-  }
-
-  // The countdown to the Ufolio 5 beta, in the mothership's beam. At zero it lands, and the
-  // download buttons look again for the new disk image.
-  const countdown = document.querySelector('.countdown');
-  if (countdown) {
-    const at = Date.parse(countdown.dataset.at);
-    const parts = { h: countdown.querySelector('[data-part="h"]'), m: countdown.querySelector('[data-part="m"]'), s: countdown.querySelector('[data-part="s"]') };
-    const hull = countdown.querySelector('.cd-hull');
-    const caption = countdown.querySelector('.cd-caption');
-    const pad = n => String(n).padStart(2, '0');
-    let timer = 0, lastMinute = -1;
-    const land = () => {
-      countdown.classList.add('landed');
-      countdown.querySelector('.cd-digits').hidden = true;
-      countdown.querySelector('.cd-landed').hidden = false;
-      hull.removeAttribute('role');
-      hull.setAttribute('aria-label', 'The Ufolio 5 beta has landed');
-      caption.textContent = 'The Ufolio 5 beta is here';
-    };
-    const tick = () => {
-      const left = Math.max(0, Math.round((at - Date.now()) / 1000));
-      if (left === 0) {
-        clearInterval(timer);
-        land();
-        findDownload();
-        setTimeout(findDownload, 60000);   // GitHub may take a minute to show the new release
-        return;
-      }
-      const h = Math.floor(left / 3600), m = Math.floor(left % 3600 / 60), s = left % 60;
-      parts.h.textContent = pad(h); parts.m.textContent = pad(m); parts.s.textContent = pad(s);
-      // Screen readers hear it once a minute, not every second.
-      if (m !== lastMinute) {
-        lastMinute = m;
-        hull.setAttribute('aria-label', `${h} hours and ${m} minutes until the Ufolio 5 beta lands`);
-      }
-    };
-    if (Number.isNaN(at) || at <= Date.now()) land();
-    else { tick(); timer = setInterval(tick, 1000); }
-  }
-
   // The top bar is clear over the top of the hero, and solid once you scroll.
   const nav = document.querySelector('.nav.over-hero');
   if (nav && 'IntersectionObserver' in window) {
@@ -150,13 +88,12 @@
     setTimeout(() => b.remove(), 2600);
   };
 
-  // Click the little green man five times.
-  const alien = document.querySelector('.mothership .alien-head');
+  // Poke the saucer in the hero five times.
+  const alien = document.querySelector('.hero canvas[data-art="mothership"]');
   const lines = ['Hello, Earthling.', 'Please stop poking me.', 'I come in peace.', 'Take me to your browser.', '…we only abduct ads.'];
   let pokes = 0;
   if (alien) {
     alien.style.cursor = 'pointer';
-    alien.style.pointerEvents = 'auto';
     alien.addEventListener('click', e => {
       pokes += 1;
       if (pokes % 5 === 0) say(lines[(pokes / 5 - 1) % lines.length], e.pageX, e.pageY - 40);
