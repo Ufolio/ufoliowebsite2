@@ -34,7 +34,7 @@
 
   // Download buttons go straight to the newest Ufolio's disk image (betas included), and say
   // which version it is. Without an answer from GitHub they keep the link written in the page.
-  const findDownload = () => fetch('https://api.github.com/repos/Ufolio/Ufolio2/releases?per_page=10', { cache: 'no-cache' })
+  const findDownload = () => fetch('https://api.github.com/repos/Ufolio/Ufolio5/releases?per_page=10', { cache: 'no-cache' })
     .then(r => r.ok ? r.json() : [])
     .then(list => {
       const release = list.find(r => !r.draft && r.assets.some(a => a.name.endsWith('.dmg')));
@@ -60,9 +60,24 @@
 
   // Update channel picker (a demo of the one in Settings).
   const channels = {
-    stable: { detail: 'Finished releases only. Recommended for everyday browsing.', version: 'Ufolio 5.0' },
-    beta: { detail: 'New versions early, before everyone else. They may have rough edges, and if one won’t start, Ufolio offers to go back.', version: 'Ufolio 5.1 beta 1' },
+    stable: { detail: 'Finished releases only. Recommended for everyday browsing.', version: 'Ufolio 0.66.1' },
+    beta: { detail: 'New versions early, before everyone else. They may have rough edges, and if one won’t start, Ufolio offers to go back.', version: 'Ufolio 5.0 beta' },
   };
+  // The newest release and the newest beta, from GitHub, so the demo never goes out of date.
+  fetch('https://api.github.com/repos/Ufolio/Ufolio5/releases?per_page=30', { cache: 'no-cache' })
+    .then(r => r.ok ? r.json() : [])
+    .then(list => {
+      const label = r => 'Ufolio ' + r.tag_name.replace(/^v/, '').replace(/-beta\.(\d+)/, ' beta $1');
+      const stable = list.find(r => !r.draft && !r.prerelease);
+      const beta = list.find(r => !r.draft && r.prerelease);
+      if (stable) channels.stable.version = label(stable);
+      if (beta) channels.beta.version = label(beta);
+      const on = document.querySelector('.segmented button[aria-selected="true"]');
+      const c = on && channels[on.dataset.channel];
+      const v = document.getElementById('channel-version');
+      if (c && v) v.textContent = c.version;
+    })
+    .catch(() => {});
   const buttons = document.querySelectorAll('.segmented button');
   const detail = document.getElementById('channel-detail');
   const version = document.getElementById('channel-version');
@@ -75,7 +90,7 @@
   // Easter eggs. Nothing here is needed, and all of it stays put with Reduce Motion on.
 
   // A word for anyone opening the developer tools.
-  console.log('%c   ___\n__/_o_\\__\n\\_______/   Take me to your source code.\n  /  |  \\   github.com/Ufolio/Ufolio2',
+  console.log('%c   ___\n__/_o_\\__\n\\_______/   Take me to your source code.\n  /  |  \\   github.com/Ufolio/Ufolio5',
               'color:#6bdb5c;font:13px/1.3 ui-monospace,Menlo,monospace');
 
   // A speech bubble that floats up and fades.

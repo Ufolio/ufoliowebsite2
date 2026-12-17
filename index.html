@@ -51,7 +51,7 @@
         <p class="lede">A native Mac browser built on WebKit, with an ad blocker at its core.
           Light enough to sip memory, powerful enough for 250 open tabs.</p>
         <div class="cta-row">
-          <a class="btn btn-primary js-download" href="https://github.com/Ufolio/Ufolio2/releases/latest">
+          <a class="btn btn-primary js-download" href="https://github.com/Ufolio/Ufolio5/releases/latest">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>
             Download for Mac
           </a>
@@ -141,6 +141,7 @@
         <div><dt>Camera and microphone</dt><dd>Sites ask first, a red capsule shows when one is live, and one click stops it.</dd></div>
         <div><dt>Split View</dt><dd>Two pages side by side in one window.</dd></div>
         <div><dt>Bring your Arc tabs</dt><dd>Your open tabs and pinned sites from Arc, from the File menu.</dd></div>
+        <div><dt>A new look</dt><dd>A new icon and logo: the saucer beaming on a night sky, drawn like the pictures on this page.</dd></div>
         <div><dt>Frosted glass, Light or Dark</dt><dd>Drawn in frosted glass with a calmer toolbar, following your Mac’s Light or Dark setting.</dd></div>
       </dl>
     </div>
@@ -222,12 +223,24 @@
           <p>Load EasyList, uBlock Origin and Adblock Plus lists, hosts files or Safari content blockers.</p>
         </article>
         <article class="surface ff-card">
-          <h3>One click to lower it.</h3>
-          <p>Turn Force Field down or off for one site, right from the toolbar.</p>
+          <h3>See what it stopped.</h3>
+          <p>Every page's catch, one click away. Allow a company on one site, or lower Force Field just for this visit.</p>
         </article>
         <article class="surface ff-card">
           <h3>Always recharged.</h3>
           <p>Force Field's rules update themselves within hours, no new version needed, and every YouTube fix is tested on real videos first.</p>
+        </article>
+        <article class="surface ff-card">
+          <h3>No more walls.</h3>
+          <p>Ad walls and “Open in app” banners are cleared away, so you get straight to the page.</p>
+        </article>
+        <article class="surface ff-card">
+          <h3>Crypto miners grounded.</h3>
+          <p>Pages can't quietly use your Mac to mine cryptocurrency.</p>
+        </article>
+        <article class="surface ff-card">
+          <h3>Report a broken site.</h3>
+          <p>If a page misbehaves, tell us in one click, right from the Force Field.</p>
         </article>
       </div>
       <aside class="yt-note surface" role="note">
@@ -244,6 +257,7 @@
       <div class="chips" aria-label="Examples of things Force Field blocks">
         <span>Ad servers</span><span>Tracking pixels</span><span>Cookie banners</span><span>Sign in with Google pop-ups</span>
         <span>Newsletter pop-ups</span><span>Push prompts</span><span>Fingerprinting</span><span>Tracking redirects</span>
+        <span>Ad walls</span><span>“Open in app” banners</span><span>Crypto miners</span>
       </div>
     </div>
   </section>
@@ -271,17 +285,12 @@
         <article class="card surface">
           <div class="icon i-blue"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
           <h3>Private Browsing</h3>
-          <p>Windows that keep no history and no cookies, with their own search engine if you like.</p>
+          <p>Windows that keep no history and no cookies, with their own search engine if you like. Force Field changes made there stay there.</p>
         </article>
         <article class="card surface">
           <div class="icon i-orange"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="5"/></svg></div>
           <h3>Impostor alerts</h3>
           <p>Spots look-alike addresses such as paypa1.com before you type anything.</p>
-        </article>
-        <article class="card surface">
-          <div class="icon i-pink"><svg viewBox="0 0 24 24"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><path d="M4 4l16 16"/></svg></div>
-          <h3>Forget a site</h3>
-          <p>Shred everything one site stored in one go, or have Ufolio forget a site the moment you close it.</p>
         </article>
         <article class="card surface">
           <div class="icon i-teal"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 14.5c3 0 6 1.5 6 4.5"/></svg></div>
@@ -321,11 +330,6 @@
           <canvas class="art art-tile" data-art="home" role="img" aria-label="Two browser windows, one with tabs on top and one with tabs down the side, whose toolbars take on each site's colour"></canvas>
         </article>
         <article class="tile surface">
-          <h3>Quick Website Search</h3>
-          <p>Type “wikipedia mac” to search Wikipedia straight from the address bar.</p>
-          <div class="mini-address" aria-hidden="true"><span>wikipedia</span> mac<i></i></div>
-        </article>
-        <article class="tile surface">
           <h3>Reopen anything</h3>
           <p>Closed a tab too soon? ⌘⇧T brings it back.</p>
           <div class="keys" aria-hidden="true"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>T</kbd></div>
@@ -337,16 +341,12 @@
         </article>
         <article class="tile t-wide t-purple">
           <h3>Ufolio Sync</h3>
-          <p>Bookmarks, history, open tabs and settings on every Mac you use, through your own iCloud Drive. No account to make, and nothing touches our servers.</p>
+          <p>Bookmarks, history, open tabs and settings on every Mac you use, through your own iCloud Drive, sealed with your own pairing code. No account to make, and nothing touches our servers.</p>
           <canvas class="art art-tile" data-art="sync" role="img" aria-label="The saucer carries a crate from one Mac to another"></canvas>
         </article>
         <article class="tile surface">
           <h3>Favourites, ready ahead</h3>
           <p>Head Start loads your first six favourites after launch, so they open straight away.</p>
-        </article>
-        <article class="tile surface">
-          <h3>A calm start page</h3>
-          <p>Everything on one screen: how many ads Ufolio has blocked, your favourites with each site's own logo, suggestions from the sites you visit most, a Privacy Report and recently closed tabs.</p>
         </article>
         <article class="tile surface">
           <h3>Picture in Picture</h3>
@@ -355,6 +355,22 @@
         <article class="tile surface">
           <h3>Compact Mode</h3>
           <p>Hide the tabs and toolbar so the page fills the window.</p>
+        </article>
+        <article class="tile surface">
+          <h3>Autoplay, on your terms</h3>
+          <p>Videos wait for a click, everywhere or site by site.</p>
+        </article>
+        <article class="tile surface">
+          <h3>Busy tab alerts</h3>
+          <p>A notice lets you know when a page is working your Mac hard.</p>
+        </article>
+        <article class="tile surface">
+          <h3>Settings your way</h3>
+          <p>Choose your look, your downloads folder and how tabs behave, or start fresh with Reset Ufolio.</p>
+        </article>
+        <article class="tile surface">
+          <h3>Beamed away</h3>
+          <p>Watch the mothership beam up ads, crypto miners and scams, and forgotten sites get vacuumed away.</p>
         </article>
       </div>
     </div>
@@ -381,7 +397,7 @@
         <p class="channel-detail" id="channel-detail">Finished releases only. Recommended for everyday browsing.</p>
         <div class="version-row surface">
           <img src="assets/favicon.png" alt="" width="40" height="40">
-          <div><b id="channel-version">Ufolio 5.0</b><span>Up to date</span></div>
+          <div><b id="channel-version">Ufolio 0.66.1</b><span>Up to date</span></div>
         </div>
       </div>
       </div>
@@ -395,7 +411,7 @@
       <h2>Ready for liftoff?</h2>
       <p class="lede">Free, open source, and yours in about 30 seconds.</p>
       <div class="cta-row">
-        <a class="btn btn-primary btn-large js-download" href="https://github.com/Ufolio/Ufolio2/releases/latest">Download Ufolio for Mac</a>
+        <a class="btn btn-primary btn-large js-download" href="https://github.com/Ufolio/Ufolio5/releases/latest">Download Ufolio for Mac</a>
       </div>
       <p class="meta"><span class="js-version"></span>macOS 15 Sequoia or later · Apple Silicon &amp; Intel<span class="js-size"> · under 10 MB</span></p>
       <ol class="steps">
@@ -412,9 +428,9 @@
   <div class="wrap footer-inner">
     <div class="brand"><img src="assets/favicon.png" alt="" width="22" height="22"><span>Ufolio</span></div>
     <nav aria-label="Footer">
-      <a href="https://github.com/Ufolio/Ufolio2">Source code</a>
+      <a href="https://github.com/Ufolio/Ufolio5">Source code</a>
       <a href="releases/">Release notes</a>
-      <a href="https://github.com/Ufolio/Ufolio2/issues">Feedback</a>
+      <a href="https://github.com/Ufolio/Ufolio5/issues">Feedback</a>
     </nav>
     <p class="eot">End of transmission.</p>
     <p>© 2026 Ufolio. Free software under the GNU GPL v3. This site uses no cookies and no trackers.</p>
