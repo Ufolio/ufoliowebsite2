@@ -3,11 +3,23 @@
 (() => {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Download buttons go straight to the newest Ufolio's disk image, and say which version it is.
+  // The channel picker: Stable or Beta, filled in with the real version numbers once GitHub answers.
   const channels = {
     stable: { version: 'Coming soon', detail: 'The first stable Ufolio 5 is on its way. Until then, the newest is on Beta.' },
     beta: { version: 'Ufolio 5 beta', detail: 'Be first to try what’s new. If a feature won’t start, Ufolio offers to switch you back.' },
   };
+  let current = 'beta';
+  const show = which => {
+    current = which;
+    const v = document.getElementById('channel-version'), d = document.getElementById('channel-detail');
+    if (!v || !d) return;
+    v.textContent = channels[which].version;
+    d.textContent = channels[which].detail;
+    document.querySelectorAll('[data-channel]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.channel === which)));
+  };
+  document.querySelectorAll('[data-channel]').forEach(b => b.addEventListener('click', () => show(b.dataset.channel)));
+
+  // Download buttons go straight to the newest Ufolio's disk image, and say which version it is.
   const label = r => 'Ufolio ' + r.tag_name.replace(/^v/, '').replace(/(\.0)+(?=-|$)/, '').replace(/-beta\.(\d+)/, ' beta $1');
   fetch('https://api.github.com/repos/Ufolio/Ufolio5/releases?per_page=30', { cache: 'no-cache' })
     .then(r => (r.ok ? r.json() : []))
@@ -26,18 +38,6 @@
       show(current);
     })
     .catch(() => {});
-
-  // The channel picker.
-  let current = 'beta';
-  const show = which => {
-    current = which;
-    const v = document.getElementById('channel-version'), d = document.getElementById('channel-detail');
-    if (!v || !d) return;
-    v.textContent = channels[which].version;
-    d.textContent = channels[which].detail;
-    document.querySelectorAll('[data-channel]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.channel === which)));
-  };
-  document.querySelectorAll('[data-channel]').forEach(b => b.addEventListener('click', () => show(b.dataset.channel)));
 
   // The hero: Force Field's count runs up as the picture settles in.
   const counter = document.getElementById('ff-count');

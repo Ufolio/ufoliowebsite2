@@ -6,13 +6,14 @@
   <title>Release Notes — Ufolio</title>
   <meta name="description" content="Every version of Ufolio and what changed in it.">
   <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
   <link rel="canonical" href="https://ufoliobrowser.com/releases/">
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="../site.css?v=11">
+  <link rel="stylesheet" href="../site.css?v=13">
   <style>
-    .rel-hero { padding: 170px 0 56px; }
+    .rel-hero { padding: 170px 0 56px; isolation: isolate; overflow: hidden; }
     .rel-hero .wrap, .rel-list .wrap { max-width: 760px; }
     .rel-hero .sub { margin-top: 18px; max-width: 560px; }
     .rel-hero .seg { margin-top: 28px; grid-template-columns: repeat(3, 1fr); }
@@ -31,7 +32,6 @@
     .rel-status { color: var(--text-3); text-align: center; }
     .rel-status a { color: #fff; text-decoration: underline; }
     .rel-hero::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 40px; width: min(1100px, 140%); aspect-ratio: 3 / 1; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(255, 194, 61, .10), transparent 75%); filter: blur(10px); pointer-events: none; }
-    .rel-hero { isolation: isolate; overflow: hidden; }
     @media (max-width: 760px) { .release { grid-template-columns: 1fr; gap: 14px; } .rel-hero { padding-top: 130px; } }
   </style>
 </head>
@@ -44,7 +44,7 @@
       <a href="../#features">Features</a><a href="../#speed">Speed</a><a href="../#privacy">Privacy</a><a href="../#updates">Updates</a>
     </nav>
     <div class="nav-right">
-      <a class="plain" href="./" aria-current="page" style="color:#fff">Release notes</a>
+      <a class="plain" href="./" aria-current="page">Release notes</a>
       <a class="btn btn-white btn-sm" href="../#download">Download</a>
     </div>
   </div>
@@ -90,13 +90,12 @@
     const m = t.match(/^([A-Z0-9][A-Z0-9 &'’-]{1,30}):\s+(.+)$/);
     return m ? `<b class="tag">${esc(m[1].toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase()))}</b>${inline(m[2][0].toUpperCase() + m[2].slice(1))}` : inline(t);
   };
-  // When each version came out, from GitHub's record of its release (Ufolio 5, and the older versions before it).
+  // When each version came out, from GitHub's record of its release.
   const dates = {};
-  const datesLoaded = Promise.all(['Ufolio5', 'Ufolio2'].map(repo =>
-    fetch(`https://api.github.com/repos/Ufolio/${repo}/releases?per_page=100`)
-      .then(r => (r.ok ? r.json() : []))
-      .then(rs => rs.forEach(r => { const v = r.tag_name && r.tag_name.replace(/^v/, ''); if (v && r.published_at && !dates[v]) dates[v] = r.published_at; }))
-      .catch(() => {})));
+  const datesLoaded = fetch('https://api.github.com/repos/Ufolio/Ufolio5/releases?per_page=100')
+    .then(r => (r.ok ? r.json() : []))
+    .then(rs => rs.forEach(r => { const v = r.tag_name && r.tag_name.replace(/^v/, ''); if (v && r.published_at && !dates[v]) dates[v] = r.published_at; }))
+    .catch(() => {});
   const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
   let text;
   try {
