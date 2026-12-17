@@ -1,4 +1,4 @@
-// ufoliobrowser.com: the hero's zoom into Force Field, the feed of catches, the channel picker and the download
+// ufoliobrowser.com: the hero's Force Field count, sections easing in, the feed of catches, the channel picker and the download
 // buttons. No cookies and no analytics; the download buttons ask GitHub which version is newest.
 (() => {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -39,57 +39,29 @@
   };
   document.querySelectorAll('[data-channel]').forEach(b => b.addEventListener('click', () => show(b.dataset.channel)));
 
-  // The hero: as you scroll, the window zooms into Force Field's pop-over, the ads on the page come up empty one by
-  // one and each catch is listed. With Reduce Motion, or on a phone, it all shows at once without the zoom.
-  const stage = document.querySelector('.stage');
-  const scene = document.getElementById('scene');
-  const fitBox = document.getElementById('fit');
-  const items = [...document.querySelectorAll('#caught li')];
-  const ads = [...document.querySelectorAll('[data-ad]')];
-  const counts = [document.getElementById('ff-count'), document.getElementById('pop-count')];
-  const total = 37;
-  let shown = -1;
-  const fit = () => {
-    // The window is drawn 1040 wide; smaller screens get it scaled to fit.
-    const room = Math.min(innerWidth - 40, 1040);
-    return room / 1040;
-  };
-  const frame = () => {
-    const base = fit();
-    const zooming = !still && innerWidth > 760;
-    const span = stage.offsetHeight - innerHeight;
-    const p = zooming ? Math.min(1, Math.max(0, -stage.getBoundingClientRect().top / Math.max(1, span))) : 1;
-    // Ease the zoom: it settles in rather than stopping dead.
-    const e = 1 - Math.pow(1 - p, 3);
-    fitBox.style.transform = `scale(${base.toFixed(4)})`;
-    scene.style.transform = zooming ? `scale(${(1 + e * 0.6).toFixed(4)})` : "";
-    // On a phone the window sits in the page's flow: take back the room its scaling leaves.
-    fitBox.style.marginBottom = zooming ? '' : `${(base - 1) * fitBox.offsetHeight}px`;
-    // On load the page has its ads; the catches arrive in the first few moments, and the rest as you scroll.
-    const n = Math.round(Math.min(1, (zooming ? 0.35 + p : 1)) * items.length);
-    if (n !== shown) {
-      shown = n;
-      items.forEach((li, i) => li.classList.toggle('hidden', i >= n));
-      ads.forEach((ad, i) => {
-        const gone = n >= Math.round(((i + 1) / ads.length) * items.length);
-        ad.style.visibility = gone ? 'hidden' : '';
-      });
-      const count = Math.round((n / items.length) * total);
-      counts.forEach(c => { if (c) c.textContent = count; });
-    }
-  };
-  if (stage && scene && fitBox) {
-    let ticking = false;
-    const ask = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; frame(); }); } };
-    addEventListener('scroll', ask, { passive: true });
-    addEventListener('resize', ask);
-    // The first catches arrive a moment after the page opens, as a real page's would.
-    if (!still) {
-      items.forEach(li => li.classList.add('hidden'));
-      let i = 0;
-      const intro = setInterval(() => { i++; if (i > 3 || window.scrollY > 0) { clearInterval(intro); } frame(); }, 450);
-    }
-    frame();
+  // The hero: Force Field's count runs up as the picture settles in.
+  const counter = document.getElementById('ff-count');
+  if (counter && !still) {
+    const to = Number(counter.textContent) || 0;
+    const t0 = performance.now() + 700, dur = 1100;
+    counter.textContent = '0';
+    const tick = now => {
+      const p = Math.min(1, Math.max(0, (now - t0) / dur));
+      counter.textContent = String(Math.round((1 - Math.pow(1 - p, 3)) * to));
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  // Sections ease in once as they come into view. Without JavaScript, or with Reduce Motion, they're simply there.
+  const reveals = document.querySelectorAll('.reveal');
+  if (still || !('IntersectionObserver' in window)) {
+    reveals.forEach(el => el.classList.add('in'));
+  } else {
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -8% 0px' });
+    reveals.forEach(el => io.observe(el));
   }
 
   // The feed of catches: three columns of things Force Field stops every day, drawn twice so they loop seamlessly.
