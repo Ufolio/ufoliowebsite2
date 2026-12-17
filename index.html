@@ -3,441 +3,383 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ufolio — The small, fast Mac browser with an ad blocker at its core</title>
+  <title>Ufolio — The small, fast Mac browser that beams the ads away</title>
   <meta name="description" content="Ufolio is a native Mac browser built on WebKit. Under 10 MB to download, about 60 MB of memory, and Force Field: ads and trackers stopped before they load, YouTube included. Free and open source.">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#1b0b33">
   <link rel="canonical" href="https://ufoliobrowser.com/">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <meta property="og:title" content="Ufolio — Small but mighty.">
-  <meta property="og:description" content="The native Mac browser that's extraordinarily fast, light on memory, and blocks ads before they load.">
+  <meta property="og:description" content="The Mac browser that beams the ads away before they ever land.">
   <meta property="og:image" content="https://ufoliobrowser.com/assets/icon-512.png">
   <meta property="og:url" content="https://ufoliobrowser.com/">
   <meta name="twitter:card" content="summary">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Shrikhand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="ufo.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to the page</a>
 
-<header class="nav over-hero" id="top">
-  <div class="nav-inner">
+<header class="top" id="top">
+  <div class="wrap">
     <a class="brand" href="#top" aria-label="Ufolio home">
-      <img src="assets/favicon.png" alt="" width="28" height="28">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="ug" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9a4ff"/><stop offset="1" stop-color="#7dffb3"/></linearGradient></defs><g fill="none" stroke="url(#ug)" stroke-width="2.6" stroke-linecap="round"><path d="M4 3 V20 A16 16 0 0 0 36 20 V3"/><path d="M10 3 V20 A10 10 0 0 0 30 20 V3"/><path d="M16 9 V20 A4 4 0 0 0 24 20 V9"/></g></svg>
       <span>Ufolio</span>
     </a>
-    <nav class="nav-links" aria-label="Sections">
-      <a href="#new">Ufolio 5</a>
-      <a href="#speed">Speed</a>
-      <a href="#force-field">Force Field</a>
-      <a href="#privacy">Privacy</a>
-      <a href="#features">Features</a>
-      <a href="releases/">Release Notes</a>
+    <nav class="links" aria-label="Sections">
+      <a href="#new">Ufolio 5</a><a href="#speed">Speed</a><a href="#forcefield">Force Field</a><a href="#privacy">Privacy</a><a href="#features">Features</a><a href="releases/">Release Notes</a>
     </nav>
-    <a class="btn btn-small btn-accent" href="#download">Download</a>
+    <a class="btn btn-cream js-download" href="https://github.com/Ufolio/Ufolio5/releases/latest">Download</a>
   </div>
 </header>
 
-<main>
+<main id="main">
+<section class="hero" aria-labelledby="hero-title">
+  <svg viewBox="0 0 1440 1100" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A flying saucer over the Hollywood hills at sunset, its beam pulling ads, cookies and pop-ups up into the sky. Palm trees line the hills, and giant letters spell UFOLIO across the hillside.">
+  <defs>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6e4" stop-opacity="0.95"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0.35"/></linearGradient>
+    <linearGradient id="search" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffe2b0" stop-opacity="0.55"/><stop offset="1" stop-color="#ffe2b0" stop-opacity="0"/></linearGradient>
+    <linearGradient id="dome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1150"/><stop offset="1" stop-color="#1b0b33"/></linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+    <clipPath id="sunclip"><circle cx="1110" cy="590" r="210"/></clipPath>
+    <symbol id="palm" viewBox="0 0 200 420">
+      <path d="M96 420 C100 330 88 240 104 150 C108 128 112 110 110 96 L118 96 C120 112 118 130 114 152 C100 240 112 330 108 420 Z" fill="#1a0726"/>
+      <path d="M112 96 C80 70 44 74 6 112 C44 92 78 90 112 102Z M112 96 C90 56 60 40 22 44 C58 54 84 70 110 102Z M112 96 C118 52 140 26 176 16 C150 40 132 64 116 100Z M112 96 C146 70 178 74 198 104 C168 90 140 90 114 102Z M112 96 C150 100 176 124 186 164 C160 132 136 116 112 104Z M112 96 C78 104 52 128 40 166 C66 134 90 116 112 104Z M112 96 C108 60 100 30 84 6 C104 30 116 60 116 98Z" fill="#1a0726"/>
+    </symbol>
+  </defs>
 
-  <!-- Hero -->
-  <section class="hero">
-    <div class="sky" aria-hidden="true"><i class="stars s-a"></i><i class="stars s-b"></i><i class="stars s-c"></i></div>
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <a class="landed" href="#new"><span class="landed-dot" aria-hidden="true"></span>The Ufolio 5 beta is here</a>
-        <h1 class="display">Small but mighty.<br><span class="accent">Seriously fast.</span></h1>
-        <p class="lede">A native Mac browser built on WebKit, with an ad blocker at its core.
-          Light enough to sip memory, powerful enough for 250 open tabs.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary js-download" href="https://github.com/Ufolio/Ufolio5/releases/latest">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>
-            Download for Mac
-          </a>
-          <a class="btn btn-secondary" href="#features">Explore features <span aria-hidden="true">→</span></a>
-        </div>
-        <p class="meta"><span class="js-version"></span>Free and open source · macOS 15 Sequoia or later · Apple Silicon &amp; Intel</p>
-      </div>
-      <div class="hero-art">
-        <canvas class="art art-hero" data-art="mothership" role="img" aria-label="The Ufolio saucer beaming up ads, a cookie, crypto, a notification bell, scams and a pop-up"></canvas>
-      </div>
-    </div>
+  <!-- banded sunset sky -->
+  <rect x="0" y="0" width="1440" height="200" fill="#1b0b33"/>
+  <rect x="0" y="200" width="1440" height="110" fill="#2e0e47"/>
+  <rect x="0" y="310" width="1440" height="90" fill="#541759"/>
+  <rect x="0" y="400" width="1440" height="70" fill="#8e1f5f"/>
+  <rect x="0" y="470" width="1440" height="55" fill="#c9365a"/>
+  <rect x="0" y="525" width="1440" height="45" fill="#ef5a48"/>
+  <rect x="0" y="570" width="1440" height="200" fill="#ff8a3d"/>
 
-    <!-- The browser window -->
-    <div class="wrap wide">
-      <div class="window" role="img" aria-label="The Ufolio browser window, showing a page with ads blocked">
-        <div class="window-bar">
-          <div class="lights"><i></i><i></i><i></i></div>
-          <div class="cluster"><span class="tbtn"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4.5" width="14" height="11" rx="3"/><path d="M8 4.5v11"/></svg></span></div>
-          <div class="cluster"><span class="tbtn"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 4.5-5.5 5.5 5.5 5.5"/></svg></span><span class="tbtn off"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 4.5 5.5 5.5L8 15.5"/></svg></span></div>
-          <div class="address">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2h.5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zm1.5 0h4V5a2 2 0 0 0-4 0z"/></svg>
-            <span class="address-text">ufoliobrowser.com</span>
-            <span class="shield-pill" title="Force Field"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 2.5 3v4.2c0 3.3 2.3 6.3 5.5 7.3 3.2-1 5.5-4 5.5-7.3V3z"/></svg><b class="counter" data-to="1284">1,284</b></span>
-          </div>
-          <div class="cluster"><span class="tbtn"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.5v11M5.5 10l4.5 4.5 4.5-4.5"/></svg></span><span class="tbtn"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4.5v11M4.5 10h11"/></svg></span><span class="tbtn"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="5" cy="10" r=".6"/><circle cx="10" cy="10" r=".6"/><circle cx="15" cy="10" r=".6"/></svg></span></div>
-        </div>
-        <div class="tabs">
-          <div class="tab active"><span class="fav fav-purple"></span>Ufolio — Start</div>
-          <div class="tab"><span class="fav fav-red"></span>Videos</div>
-          <div class="tab"><span class="fav fav-blue"></span>Music</div>
-          <div class="tab"><span class="fav fav-green"></span>Docs</div>
-        </div>
-        <div class="window-body">
-        <div class="window-page">
-          <div class="page-hero">
-            <div class="ufo-scene" aria-hidden="true">
-              <span class="star s1"></span><span class="star s2"></span><span class="star s3"></span><span class="star s4"></span>
-              <img src="assets/icon-512.png" alt="" width="120" height="120">
-            </div>
-            <div class="page-search"><span></span>Search or enter an address</div>
-          </div>
-          <div class="page-grid">
-            <div class="fav-tile"><i class="t1"></i><span></span></div>
-            <div class="fav-tile"><i class="t2"></i><span></span></div>
-            <div class="fav-tile"><i class="t3"></i><span></span></div>
-            <div class="fav-tile"><i class="t4"></i><span></span></div>
-            <div class="fav-tile"><i class="t5"></i><span></span></div>
-            <div class="fav-tile"><i class="t6"></i><span></span></div>
-          </div>
-          <div class="toast"><span class="toast-icon">✓</span> 37 ads and trackers stopped on this page</div>
-        </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <!-- stars -->
+  <g class="twinkle" fill="#fff1d6">
+    <circle cx="90" cy="60" r="2"/><circle cx="210" cy="140" r="1.5"/><circle cx="330" cy="40" r="2.5"/><circle cx="880" cy="70" r="2"/><circle cx="990" cy="160" r="1.5"/><circle cx="1180" cy="50" r="2.5"/><circle cx="1330" cy="120" r="2"/><circle cx="1400" cy="230" r="1.5"/><circle cx="60" cy="250" r="1.5"/><circle cx="760" cy="30" r="1.5"/>
+    <path d="M1250 210 l4 12 l12 4 l-12 4 l-4 12 l-4 -12 l-12 -4 l12 -4z"/><path d="M150 330 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3 l9 -3z"/>
+  </g>
 
-  <!-- Numbers -->
-  <section class="stats">
-    <div class="wrap stats-grid">
-      <div class="stat"><strong><small class="lt">&lt;</small>10<small>MB</small></strong><span>to download, Apple Silicon and Intel</span></div>
-      <div class="stat"><strong>60<small>MB</small></strong><span>of memory for the app itself</span></div>
-      <div class="stat"><strong>250</strong><span>open tabs, still light on RAM</span></div>
-      <div class="stat"><strong>0</strong><span>ads before your video plays</span></div>
+  <!-- 70s sun, sliced -->
+  <g clip-path="url(#sunclip)">
+    <rect x="880" y="370" width="460" height="440" fill="#ffd27a"/>
+    <rect x="880" y="560" width="460" height="10" fill="#ff8a3d"/><rect x="880" y="596" width="460" height="14" fill="#ff8a3d"/><rect x="880" y="636" width="460" height="18" fill="#ff8a3d"/><rect x="880" y="680" width="460" height="22" fill="#ff8a3d"/>
+  </g>
+
+  <g transform="translate(170 110)">
+  <!-- searchlights -->
+  <polygon points="300,262 340,270 120,-120 -40,-120" fill="url(#search)"/>
+  <polygon points="780,270 820,262 1120,-120 960,-120" fill="url(#search)"/>
+
+  </g>
+  <!-- back hills and the hillside letters -->
+  <path d="M0 650 C160 585 330 610 500 595 C690 575 860 620 1060 595 C1230 575 1360 605 1440 595 V1100 H0Z" fill="#8e1f5f"/>
+  <g class="hill-letters" font-family="Anton, Impact, sans-serif" font-size="150" transform="rotate(-3 720 640)">
+    <text x="190" y="678" fill="#541759" letter-spacing="56">UFOLIO</text>
+    <text x="180" y="668" fill="#ffe7c2" letter-spacing="56">UFOLIO</text>
+  </g>
+  <g transform="translate(170 110)">
+  <!-- the beam, with the junk it is taking away -->
+  <polygon points="470,300 630,300 740,588 360,588" fill="url(#beam)"/>
+  <g class="junk" font-family="DM Sans, sans-serif" font-weight="700">
+    <g transform="translate(488 352) rotate(-14)"><rect width="96" height="56" rx="6" fill="#c2185b"/><text x="48" y="37" text-anchor="middle" font-size="24" fill="#fff1d6">AD</text></g>
+    <g transform="translate(574 380) rotate(12)"><rect width="128" height="86" rx="8" fill="#1b0b33"/><rect width="128" height="18" rx="8" fill="#541759"/><circle cx="12" cy="9" r="3.5" fill="#ff8a3d"/><circle cx="24" cy="9" r="3.5" fill="#ffd27a"/><text x="64" y="58" text-anchor="middle" font-size="16" fill="#fff1d6">YOU WON!!</text></g>
+    <g transform="translate(432 476)"><circle r="34" fill="#e3a256"/><circle cx="-12" cy="-8" r="5" fill="#5a2a12"/><circle cx="10" cy="-12" r="4" fill="#5a2a12"/><circle cx="6" cy="12" r="5" fill="#5a2a12"/><circle cx="-14" cy="14" r="3.5" fill="#5a2a12"/></g>
+    <g transform="translate(500 500) rotate(-8)"><rect width="150" height="40" rx="20" fill="#ff8a3d"/><text x="75" y="27" text-anchor="middle" font-size="16" fill="#1b0b33">TRACKER</text></g>
+    <g transform="translate(436 318) rotate(18)"><rect width="46" height="46" rx="12" fill="#ef5a48"/><text x="23" y="32" text-anchor="middle" font-size="24" fill="#fff1d6">!</text></g>
+  </g>
+
+  <ellipse cx="550" cy="586" rx="200" ry="18" fill="#fff6e4" opacity="0.8" filter="url(#glow)"/>
+  <!-- the saucer -->
+  <g id="saucer">
+    <path d="M410 250 L430 168 Q550 132 670 168 L690 250 Z" fill="url(#dome)"/>
+    <g fill="#ffb25a">
+      <rect x="446" y="176" width="14" height="60" rx="7"/><rect x="472" y="166" width="14" height="72" rx="7"/><rect x="498" y="160" width="14" height="78" rx="7"/><rect x="524" y="157" width="14" height="81" rx="7"/><rect x="550" y="156" width="14" height="82" rx="7"/><rect x="576" y="157" width="14" height="81" rx="7"/><rect x="602" y="160" width="14" height="78" rx="7"/><rect x="628" y="166" width="14" height="72" rx="7"/><rect x="654" y="176" width="14" height="60" rx="7"/>
+    </g>
+    <ellipse cx="550" cy="262" rx="330" ry="52" fill="#2e0e47"/>
+    <ellipse cx="550" cy="252" rx="330" ry="40" fill="none" stroke="#ff8a3d" stroke-width="3"/>
+    <ellipse cx="550" cy="300" rx="150" ry="26" fill="#1b0b33"/>
+    <g fill="#fff1d6" filter="url(#glow)" opacity="0.9"><ellipse cx="300" cy="270" rx="16" ry="7"/><ellipse cx="380" cy="282" rx="16" ry="7"/><ellipse cx="465" cy="290" rx="16" ry="7"/><ellipse cx="550" cy="292" rx="16" ry="7"/><ellipse cx="635" cy="290" rx="16" ry="7"/><ellipse cx="720" cy="282" rx="16" ry="7"/><ellipse cx="800" cy="270" rx="16" ry="7"/></g>
+    <g fill="#fff6e4"><ellipse cx="300" cy="270" rx="12" ry="5"/><ellipse cx="380" cy="282" rx="12" ry="5"/><ellipse cx="465" cy="290" rx="12" ry="5"/><ellipse cx="550" cy="292" rx="12" ry="5"/><ellipse cx="635" cy="290" rx="12" ry="5"/><ellipse cx="720" cy="282" rx="12" ry="5"/><ellipse cx="800" cy="270" rx="12" ry="5"/></g>
+    <ellipse cx="550" cy="304" rx="80" ry="12" fill="#fff6e4"/>
+  </g>
+
+  </g>
+  <path d="M0 703 C200 663 360 688 520 681 C700 673 820 713 1000 701 C1180 689 1300 723 1440 708 V1100 H0Z" fill="#541759"/>
+
+  <!-- palms -->
+  <use href="#palm" x="1160" y="470" width="220" height="460"/>
+  <use href="#palm" x="1300" y="560" width="160" height="340"/>
+  <use href="#palm" x="20" y="560" width="170" height="360"/>
+  <use href="#palm" x="1050" y="640" width="120" height="250"/>
+
+  <!-- front hill -->
+  <path d="M0 935 C220 905 420 930 640 922 C880 915 1100 955 1440 925 V1100 H0Z" fill="#24092f"/>
+</svg>
+  <div class="hero-copy">
+    <h1 class="painted" id="hero-title">Small but mighty.</h1>
+    <p class="lede">The Mac browser that beams the ads away <br>before they ever land.</p>
+    <div class="row">
+      <a class="btn btn-sun js-download" href="https://github.com/Ufolio/Ufolio5/releases/latest">Download for Mac</a>
+      <span class="fine"><span class="js-version"></span>Free · macOS 15 or later · Apple silicon &amp; Intel</span>
     </div>
-  </section>
-  <!-- Sightings log -->
-  <div class="log" aria-label="Sightings log: the kinds of things Force Field stops">
-    <span class="log-label"><i></i>Sightings log</span>
-    <div class="log-window"><ul class="log-track"><li><b>#0001</b>Tracking pixel <em>abducted</em></li><li><b>#0002</b>Cookie banner <em>vaporised</em></li><li><b>#0003</b>Autoplay video ad <em>grounded</em></li><li><b>#0004</b>Fingerprint script <em>scrambled</em></li><li><b>#0005</b>Newsletter pop-up <em>beamed up</em></li><li><b>#0006</b>Push prompt <em>intercepted</em></li><li><b>#0007</b>Pre-roll ad <em>never landed</em></li><li><b>#0008</b>Tracking redirect <em>rerouted</em></li><li><b>#0009</b>Sign in with Google pop-up <em>cloaked</em></li></ul><ul class="log-track" aria-hidden="true"><li><b>#0001</b>Tracking pixel <em>abducted</em></li><li><b>#0002</b>Cookie banner <em>vaporised</em></li><li><b>#0003</b>Autoplay video ad <em>grounded</em></li><li><b>#0004</b>Fingerprint script <em>scrambled</em></li><li><b>#0005</b>Newsletter pop-up <em>beamed up</em></li><li><b>#0006</b>Push prompt <em>intercepted</em></li><li><b>#0007</b>Pre-roll ad <em>never landed</em></li><li><b>#0008</b>Tracking redirect <em>rerouted</em></li><li><b>#0009</b>Sign in with Google pop-up <em>cloaked</em></li></ul></div>
   </div>
+  <div class="boarding" aria-hidden="true"><small>NOW BOARDING</small><strong>UFOLIO 5</strong><em>the beta</em></div>
+</section>
 
-  <!-- Ufolio 5 -->
-  <section class="manifest" id="new" aria-labelledby="new-title">
-    <div class="wrap manifest-inner">
-      <div class="manifest-head">
-        <p class="eyebrow"><span class="case">Ufolio 5</span>Rebuilt from the ground up</p>
-        <h2 id="new-title">A new ship.<br>Same small saucer.</h2>
-        <p>Ufolio 5 is a fresh build of the whole browser: quicker to open, lighter on memory and
-          drawn the way Apple draws its own apps. Then we loaded the cargo bay.</p>
-        <a class="manifest-link" href="releases/">Read the release notes</a>
-        <canvas class="art art-side" data-art="cargo" role="img" aria-label="The saucer beaming cargo crates and a key up into its hold"></canvas>
-      </div>
-      <dl class="manifest-list">
-        <div><dt>Orbits</dt><dd>Work, Personal and anything else, each with its own tabs, a shortcut apart.</dd></div>
-        <div><dt>Chrome and Safari extensions</dt><dd>Bring the add-ons you rely on. Open one in the Chrome Web Store and Ufolio offers to add it.</dd></div>
-        <div><dt>Passwords &amp; AutoFill</dt><dd>Ufolio's own encrypted vault on your Mac. Sign in once and it just fills.</dd></div>
-        <div><dt>Camera and microphone</dt><dd>Sites ask first, a red capsule shows when one is live, and one click stops it.</dd></div>
-        <div><dt>Split View</dt><dd>Two pages side by side in one window.</dd></div>
-        <div><dt>Bring your Arc tabs</dt><dd>Your open tabs and pinned sites from Arc, from the File menu.</dd></div>
-        <div><dt>A new look</dt><dd>A new icon and logo: the saucer beaming on a night sky, drawn like the pictures on this page.</dd></div>
-        <div><dt>Frosted glass, Light or Dark</dt><dd>Drawn in frosted glass with a calmer toolbar, following your Mac’s Light or Dark setting.</dd></div>
-      </dl>
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <p>ADS<span>✦</span>TRACKERS<span>✦</span>COOKIE BANNERS<span>✦</span>POP-UPS<span>✦</span>YOUTUBE ADS<span>✦</span>CRYPTO MINERS<span>✦</span>AD WALLS<span>✦</span>FINGERPRINTING<span>✦</span>BEAMED UP<span>✦</span></p>
+    <p>ADS<span>✦</span>TRACKERS<span>✦</span>COOKIE BANNERS<span>✦</span>POP-UPS<span>✦</span>YOUTUBE ADS<span>✦</span>CRYPTO MINERS<span>✦</span>AD WALLS<span>✦</span>FINGERPRINTING<span>✦</span>BEAMED UP<span>✦</span></p>
+  </div>
+</div>
+
+<!-- Ufolio 5 -->
+<section class="band on-night" id="new" aria-labelledby="new-title">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow"><b>FILE 00</b> Ufolio 5</p>
+      <h2 class="painted big shadow-mag" id="new-title">A new ship.<br>Same small saucer.</h2>
+      <p class="lede">Ufolio 5 is a fresh build of the whole browser: quicker to open, lighter on memory and drawn the way Apple draws its own apps. Then we loaded the cargo bay.</p>
+      <ul class="checks">
+        <li>Orbits: Work, Personal and anything else, each with its own tabs, a shortcut apart</li>
+        <li>Chrome and Safari extensions, added from the Chrome Web Store</li>
+        <li>Passwords &amp; AutoFill, in Ufolio’s own encrypted vault on your Mac</li>
+        <li>Split View: two pages side by side in one window</li>
+        <li>Camera and microphone ask first, and one click stops them</li>
+        <li>Your Arc tabs and pinned sites, brought over from the File menu</li>
+        <li>Frosted glass, following your Mac’s Light or Dark setting</li>
+      </ul>
+      <p style="margin-top: 30px"><a class="btn btn-cream" href="releases/">Read the release notes</a></p>
     </div>
-  </section>
+    <svg viewBox="0 0 560 520" role="img" aria-label="An alien in a pink flying saucer waves from under its glass dome, among the planets.">
+      <g fill="#fff1d6"><circle cx="40" cy="60" r="3"/><circle cx="510" cy="40" r="2.5"/><circle cx="470" cy="300" r="3"/><circle cx="70" cy="360" r="2.5"/><circle cx="300" cy="30" r="2"/></g>
+      <g fill="none" stroke="#fff1d6" stroke-width="3"><circle cx="520" cy="200" r="8"/><circle cx="30" cy="250" r="7"/></g>
+      <g transform="translate(80 100)"><circle r="46" fill="#ef5a48" stroke="#1b0b33" stroke-width="4"/><path d="M-40 -10 C-20 0 20 -20 42 -6 M-44 12 C-10 22 20 2 44 14" stroke="#ffd27a" stroke-width="5" fill="none"/><ellipse rx="76" ry="16" transform="rotate(-16)" fill="none" stroke="#ff8a3d" stroke-width="6"/></g>
+      <g transform="translate(468 400)"><circle r="34" fill="#ffd27a" stroke="#1b0b33" stroke-width="4"/><path d="M-30 -8 q8 -6 16 0 t16 0 t16 0 t12 0 M-30 8 q8 -6 16 0 t16 0 t16 0 t12 0" stroke="#ff8a3d" stroke-width="4" fill="none"/></g>
+      <!-- dome and pilot -->
+      <path d="M170 270 C170 150 390 150 390 270 Z" fill="#2e0e47" stroke="#fff1d6" stroke-width="4"/>
+      <path d="M212 268 C214 238 238 222 252 222 C252 200 262 182 280 182 C298 182 308 200 308 222 C322 222 346 238 348 268 Z" fill="#c9e86a" stroke="#1b0b33" stroke-width="4"/>
+      <ellipse cx="266" cy="206" rx="12" ry="15" fill="#1b0b33" transform="rotate(-16 266 206)"/><ellipse cx="295" cy="206" rx="12" ry="15" fill="#1b0b33" transform="rotate(16 295 206)"/>
+      <path d="M270 232 q10 8 20 0" stroke="#1b0b33" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M262 182 l-12 -26 M298 182 l12 -26" stroke="#1b0b33" stroke-width="4" stroke-linecap="round"/><circle cx="249" cy="153" r="7" fill="#ff8a3d" stroke="#1b0b33" stroke-width="3"/><circle cx="311" cy="153" r="7" fill="#ff8a3d" stroke="#1b0b33" stroke-width="3"/>
+      <path d="M352 236 l22 -44 M366 214 l18 -10" stroke="#c9e86a" stroke-width="12" stroke-linecap="round"/>
+      <path d="M200 200 C215 175 240 162 262 158" stroke="#fff1d6" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="14 10"/>
+      <!-- hull -->
+      <rect x="150" y="266" width="260" height="22" fill="#ef5a48" stroke="#1b0b33" stroke-width="4"/>
+      <g stroke="#1b0b33" stroke-width="3"><path d="M164 268 v18 M178 268 v18 M192 268 v18 M206 268 v18 M220 268 v18 M234 268 v18 M248 268 v18 M262 268 v18 M276 268 v18 M290 268 v18 M304 268 v18 M318 268 v18 M332 268 v18 M346 268 v18 M360 268 v18 M374 268 v18 M388 268 v18 M402 268 v18"/></g>
+      <path d="M150 288 L410 288 L520 362 L40 362 Z" fill="#e85aa6" stroke="#1b0b33" stroke-width="4"/>
+      <g stroke="#1b0b33" stroke-width="4"><circle cx="150" cy="328" r="20" fill="#ff8a3d"/><circle cx="230" cy="328" r="20" fill="#ffd27a"/><circle cx="310" cy="328" r="20" fill="#ff8a3d"/><circle cx="390" cy="328" r="20" fill="#ffd27a"/></g>
+      <g fill="none" stroke="#fff1d6" stroke-width="5"><circle cx="150" cy="328" r="27"/><circle cx="230" cy="328" r="27"/><circle cx="310" cy="328" r="27"/><circle cx="390" cy="328" r="27"/></g>
+      <rect x="40" y="362" width="480" height="26" fill="#ffd27a" stroke="#1b0b33" stroke-width="4"/>
+      <g fill="#8eb8f0" stroke="#1b0b33" stroke-width="3"><path d="M60 388 v-14 a8 8 0 0 1 16 0 v14 M96 388 v-14 a8 8 0 0 1 16 0 v14 M132 388 v-14 a8 8 0 0 1 16 0 v14 M168 388 v-14 a8 8 0 0 1 16 0 v14 M204 388 v-14 a8 8 0 0 1 16 0 v14 M240 388 v-14 a8 8 0 0 1 16 0 v14 M276 388 v-14 a8 8 0 0 1 16 0 v14 M312 388 v-14 a8 8 0 0 1 16 0 v14 M348 388 v-14 a8 8 0 0 1 16 0 v14 M384 388 v-14 a8 8 0 0 1 16 0 v14 M420 388 v-14 a8 8 0 0 1 16 0 v14 M456 388 v-14 a8 8 0 0 1 16 0 v14 M492 388 v-14 a8 8 0 0 1 16 0 v14"/></g>
+      <path d="M80 388 L480 388 L420 430 L140 430 Z" fill="#8e1f5f" stroke="#1b0b33" stroke-width="4"/>
+      <g stroke="#ef5a48" stroke-width="12"><path d="M160 392 v34 M200 392 v34 M240 392 v34 M280 392 v34 M320 392 v34 M360 392 v34 M400 392 v34"/></g>
+      <path d="M200 430 h160 v8 a80 26 0 0 1 -160 0 Z" fill="#ffd27a" stroke="#1b0b33" stroke-width="4"/>
+      <path d="M210 446 h140 M222 456 h116" stroke="#8eb8f0" stroke-width="4"/>
+    </svg>
+  </div>
+</section>
 
-  <!-- Speed -->
-  <section class="section" id="speed">
-    <div class="wrap split">
-      <div class="copy">
-        <p class="eyebrow"><span class="case">File 01</span>Warp speed</p>
-        <h2>Pages load<br>before you click.</h2>
-        <p>Head Start learns the sites you visit most and has them loaded before you ask. Your first
-          favourites are ready the moment Ufolio opens, and the page you're typing starts loading
-          before you press Return. A small notice tells you each time it got there first.</p>
-        <ul class="ticks">
-          <li>Apple's own WebKit engine, tuned for the Mac</li>
-          <li>Your most-visited sites, preloaded</li>
+<!-- Speed -->
+<section class="band on-cream" id="speed" aria-labelledby="speed-title">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <p class="eyebrow"><b>FILE 01</b> Warp speed</p>
+        <h2 class="painted big" id="speed-title" style="color: var(--plum); text-shadow: 4px 4px 0 var(--sun)">Pages load before you click.</h2>
+        <p class="lede">Head Start learns the sites you visit most and has them loaded before you ask. Your first favourites are ready the moment Ufolio opens, and the page you’re typing starts loading before you press Return.</p>
+        <ul class="checks">
+          <li>Apple’s own WebKit engine, tuned for the Mac</li>
           <li>Back and Forward are instant</li>
-          <li>Tabs you're not using hand their memory back</li>
+          <li>Tabs you’re not using hand their memory back</li>
           <li>Warp, Cruise and Glide modes, for speed or battery</li>
-          <li>A page cache kept for speed, and cleared when you quit once it passes 300 MB</li>
         </ul>
       </div>
-      <div class="art-stack">
-      <canvas class="art art-side" data-art="warp" role="img" aria-label="The saucer streaks in and drops off a page that is already loaded"></canvas>
-      <div class="panel panel-light surface">
-        <p class="panel-title">Time until a page is ready</p>
-        <div class="race">
-          <div class="lane">
-            <span class="lane-label">Typical browser</span>
-            <div class="track"><div class="bar bar-grey" style="--w:100%"></div></div>
-            <span class="lane-time">1.9 s</span>
-          </div>
-          <div class="lane">
-            <span class="lane-label">Ufolio</span>
-            <div class="track"><div class="bar bar-accent" style="--w:22%"></div></div>
-            <span class="lane-time accent">Ready</span>
-          </div>
-        </div>
-        <p class="panel-note">Illustrative. With Head Start the page has been loading since before you asked for it.</p>
+      <svg viewBox="0 0 520 380" role="img" aria-label="A retro speedometer with three bands, Glide, Cruise and Warp, its needle swung all the way to Warp.">
+        <path d="M60 320 A200 200 0 0 1 126 172" fill="none" stroke="#7dffb3" stroke-width="58"/>
+        <path d="M126 172 A200 200 0 0 1 394 172" fill="none" stroke="#ffd27a" stroke-width="58"/>
+        <path d="M394 172 A200 200 0 0 1 460 320" fill="none" stroke="#ef5a48" stroke-width="58"/>
+        <path d="M60 320 A200 200 0 0 1 460 320" fill="none" stroke="#1b0b33" stroke-width="5" transform="translate(0 0)"/>
+        <path d="M2 320 A258 258 0 0 1 518 320" fill="none" stroke="#1b0b33" stroke-width="5"/>
+        <g stroke="#1b0b33" stroke-width="5"><path d="M126 172 L92 138"/><path d="M394 172 L428 138"/></g>
+        <g font-family="Anton, Impact, sans-serif" font-size="26" fill="#1b0b33" text-anchor="middle" letter-spacing="2">
+          <text x="70" y="235" transform="rotate(-62 70 235)">GLIDE</text><text x="260" y="104">CRUISE</text><text x="452" y="235" transform="rotate(62 452 235)">WARP</text>
+        </g>
+        <path d="M260 320 L432 226" stroke="#c2185b" stroke-width="12" stroke-linecap="round"/>
+        <circle cx="260" cy="320" r="34" fill="#1b0b33"/><circle cx="260" cy="320" r="13" fill="#ffd27a"/>
+        <g stroke="#c2185b" stroke-width="6" stroke-linecap="round"><path d="M470 150 l34 -14"/><path d="M482 186 l30 -4"/><path d="M458 118 l26 -22"/></g>
+      </svg>
+    </div>
+    <div class="stats">
+      <div class="stat"><strong>&lt;10 MB</strong><span>to download</span></div>
+      <div class="stat"><strong>~60 MB</strong><span>of memory, light enough to sip</span></div>
+      <div class="stat"><strong>250 TABS</strong><span>open, and still quick</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Force Field -->
+<section class="band on-plum" id="forcefield" aria-labelledby="ff-title">
+  <div class="wrap">
+    <div class="split flip">
+      <div>
+        <p class="eyebrow"><b>FILE 02</b> Force Field</p>
+        <h2 class="painted big shadow-mag" id="ff-title">Ads don’t stand a chance.</h2>
+        <p class="lede">Ads and trackers are stopped before they download, so busy pages land sooner and use less data. YouTube included.</p>
       </div>
+      <svg viewBox="0 0 540 440" role="img" aria-label="A retro computer showing the Ufolio saucer sits under glowing force field rings, and ads bounce off them.">
+        <defs><linearGradient id="ring" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9a4ff"/><stop offset="1" stop-color="#7dffb3"/></linearGradient></defs>
+        <g fill="none" stroke="url(#ring)" stroke-width="6" stroke-linecap="round">
+          <path d="M70 400 A200 200 0 0 1 470 400"/><path d="M100 400 A170 170 0 0 1 440 400"/><path d="M130 400 A140 140 0 0 1 410 400"/>
+        </g>
+        <rect x="40" y="400" width="460" height="10" rx="5" fill="#541759"/>
+        <rect x="178" y="270" width="184" height="130" rx="18" fill="#fff1d6" stroke="#0e0618" stroke-width="5"/>
+        <rect x="196" y="286" width="148" height="88" rx="8" fill="#2e0e47"/>
+        <ellipse cx="270" cy="328" rx="38" ry="9" fill="#ff8a3d"/><path d="M252 326 a18 16 0 0 1 36 0z" fill="#7dffb3"/><path d="M256 336 L284 336 L296 370 L244 370 Z" fill="#fff6e4" opacity=".55"/>
+        <rect x="236" y="384" width="68" height="16" fill="#ffd27a" stroke="#0e0618" stroke-width="4"/>
+        <g font-family="Anton, Impact, sans-serif" text-anchor="middle">
+          <g transform="translate(70 130) rotate(-18)"><rect x="-44" y="-26" width="88" height="52" rx="8" fill="#c2185b" stroke="#0e0618" stroke-width="4"/><text y="12" font-size="30" fill="#fff1d6">AD</text></g>
+          <g transform="translate(470 110) rotate(16)"><rect x="-58" y="-26" width="116" height="52" rx="26" fill="#ff8a3d" stroke="#0e0618" stroke-width="4"/><text y="11" font-size="24" fill="#1b0b33">TRACKER</text></g>
+          <g transform="translate(270 40) rotate(6)"><rect x="-70" y="-26" width="140" height="52" rx="8" fill="#ffd27a" stroke="#0e0618" stroke-width="4"/><text y="11" font-size="22" fill="#1b0b33">ACCEPT ALL?</text></g>
+        </g>
+        <g stroke="#fff1d6" stroke-width="5" stroke-linecap="round"><path d="M118 168 l18 18 M108 186 l8 6"/><path d="M420 150 l-18 16 M428 166 l-8 6"/><path d="M250 82 l-4 20 M290 82 l4 20"/></g>
+      </svg>
+    </div>
+    <div class="grid three">
+      <article class="ticket"><span class="dot" style="background: var(--coral)"></span><h3>YouTube, without the ads.</h3><p>The YouTube Shield stops ads before they’re planned, so videos play straight through. It updates itself when YouTube changes.</p></article>
+      <article class="ticket"><span class="dot" style="background: var(--sun)"></span><h3>No more cookie banners.</h3><p>Hidden automatically, so you never click “Reject all” again.</p></article>
+      <article class="ticket"><span class="dot" style="background: var(--mint)"></span><h3>Hide an Element.</h3><p>Point your ray gun at anything annoying on a page. It’s gone for good.</p></article>
+      <article class="ticket"><span class="dot" style="background: var(--lilac)"></span><h3>See what it stopped.</h3><p>Every page’s catch, one click away. Allow a company on one site, or lower Force Field just for this visit.</p></article>
+      <article class="ticket"><span class="dot" style="background: var(--tang)"></span><h3>Always recharged.</h3><p>Force Field’s rules update themselves within hours, with no new version needed.</p></article>
+      <article class="ticket"><span class="dot" style="background: var(--magenta)"></span><h3>Your own filter lists.</h3><p>Load EasyList, uBlock Origin and Adblock Plus lists, hosts files or Safari content blockers.</p></article>
+    </div>
+    <div class="stickers" aria-label="What Force Field stops">
+      <span>Ad servers</span><span>Tracking pixels</span><span>Cookie banners</span><span>Sign in with Google pop-ups</span><span>Newsletter pop-ups</span><span>Push prompts</span><span>Fingerprinting</span><span>Tracking redirects</span><span>Ad walls</span><span>“Open in app” banners</span><span>Crypto miners</span>
+    </div>
+    <div class="sign">
+      <div class="mark" aria-hidden="true">!</div>
+      <div>
+        <h3>A straight answer about YouTube.</h3>
+        <p>Ad blocking on YouTube isn’t guaranteed. Every browser and ad blocker struggles here: YouTube changes things almost every week to get around them. Force Field blocks what it can, updates itself as soon as YouTube changes, and never stops your video from playing.</p>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- Force Field (dark) -->
-  <section class="section dark" id="force-field">
-    <div class="wrap">
-      <div class="center-head">
-        <canvas class="art art-head" data-art="forcefield" role="img" aria-label="An ad and a tracker bounce off a green shield in front of a page"></canvas>
-        <p class="eyebrow"><span class="case">File 02</span>Force Field</p>
-        <h2>Ads don't stand a chance.</h2>
-        <p class="lede">Ads and trackers are stopped before they download, so busy pages land sooner
-          and use less data. YouTube included.</p>
-      </div>
-      <div class="ff-grid">
-        <article class="surface ff-card big">
-          <h3>YouTube, without the ads.</h3>
-          <p>The YouTube Shield stops ads before they're planned, so videos play straight through. It updates itself
-            when YouTube changes, without waiting for a new version of Ufolio.</p>
-          <div class="player" aria-hidden="true">
-            <div class="player-screen">
-              <span class="play"></span>
-              <span class="skip-tag">Ad skipped</span>
-            </div>
-            <div class="player-bar"><i></i></div>
-          </div>
-        </article>
-        <article class="surface ff-card">
-          <h3>No more cookie banners.</h3>
-          <p>Hidden automatically, so you never click "Reject all" again.</p>
-        </article>
-        <article class="surface ff-card">
-          <h3>Hide an Element.</h3>
-          <p>Point your ray gun at anything annoying on a page. It's gone for good.</p>
-        </article>
-        <article class="surface ff-card">
-          <h3>Your own filter lists.</h3>
-          <p>Load EasyList, uBlock Origin and Adblock Plus lists, hosts files or Safari content blockers.</p>
-        </article>
-        <article class="surface ff-card">
-          <h3>See what it stopped.</h3>
-          <p>Every page's catch, one click away. Allow a company on one site, or lower Force Field just for this visit.</p>
-        </article>
-        <article class="surface ff-card">
-          <h3>Always recharged.</h3>
-          <p>Force Field's rules update themselves within hours, no new version needed, and every YouTube fix is tested on real videos first.</p>
-        </article>
-        <article class="surface ff-card">
-          <h3>No more walls.</h3>
-          <p>Ad walls and “Open in app” banners are cleared away, so you get straight to the page.</p>
-        </article>
-        <article class="surface ff-card">
-          <h3>Crypto miners grounded.</h3>
-          <p>Pages can't quietly use your Mac to mine cryptocurrency.</p>
-        </article>
-        <article class="surface ff-card">
-          <h3>Report a broken site.</h3>
-          <p>If a page misbehaves, tell us in one click, right from the Force Field.</p>
-        </article>
-      </div>
-      <aside class="yt-note surface" role="note">
-        <div class="yt-note-icon" aria-hidden="true">!</div>
-        <div>
-          <p class="report-tag">Field report</p>
-          <h3>A straight answer about YouTube.</h3>
-          <p>Ad blocking on YouTube isn't guaranteed. Before you decide that's a deal breaker, know that
-            every browser and ad blocker struggles here: YouTube rolls out aggressive changes almost every
-            week to get around them. Force Field blocks what it can, updates itself as soon as YouTube changes,
-            and never stops your video from playing.</p>
-        </div>
-      </aside>
-      <div class="chips" aria-label="Examples of things Force Field blocks">
-        <span>Ad servers</span><span>Tracking pixels</span><span>Cookie banners</span><span>Sign in with Google pop-ups</span>
-        <span>Newsletter pop-ups</span><span>Push prompts</span><span>Fingerprinting</span><span>Tracking redirects</span>
-        <span>Ad walls</span><span>“Open in app” banners</span><span>Crypto miners</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Privacy -->
-  <section class="section" id="privacy">
-    <div class="wrap">
-      <div class="center-head">
-        <canvas class="art art-head" data-art="cloak" role="img" aria-label="The saucer turns nearly invisible while a puzzled tracker looks for it"></canvas>
-        <p class="eyebrow"><span class="case">File 03</span>Cloaked by design</p>
-        <h2>Your browsing<br>stays yours.</h2>
+<!-- Privacy -->
+<section class="band on-berry" id="privacy" aria-labelledby="privacy-title">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <p class="eyebrow"><b>FILE 03</b> Cloaked by design</p>
+        <h2 class="painted big shadow-plum" id="privacy-title">Your browsing stays yours.</h2>
         <p class="lede">Nothing you do in Ufolio is sent to us. History, bookmarks and passwords stay on your Mac, unless you turn on Sync, which uses your own iCloud Drive.</p>
       </div>
-      <div class="card-grid">
-        <article class="card surface">
-          <div class="icon i-purple"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.5 8 11 4.6-1.5 8-6 8-11V5z"/></svg></div>
-          <h3>Fingerprinting protection</h3>
-          <p>Third-party cookies blocked, and every page sees Global Privacy Control turned on.</p>
-        </article>
-        <article class="card surface">
-          <div class="icon i-green"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></div>
-          <h3>Clean Links</h3>
-          <p>Strips utm_source, fbclid and gclid, and skips tracking redirects and AMP pages.</p>
-        </article>
-        <article class="card surface">
-          <div class="icon i-blue"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
-          <h3>Private Browsing</h3>
-          <p>Windows that keep no history and no cookies, with their own search engine if you like. Force Field changes made there stay there.</p>
-        </article>
-        <article class="card surface">
-          <div class="icon i-orange"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="5"/></svg></div>
-          <h3>Impostor alerts</h3>
-          <p>Spots look-alike addresses such as paypa1.com before you type anything.</p>
-        </article>
-        <article class="card surface">
-          <div class="icon i-teal"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 14.5c3 0 6 1.5 6 4.5"/></svg></div>
-          <h3>Profiles</h3>
-          <p>Work and Personal, each with its own history, bookmarks, cookies and sign-ins.</p>
-        </article>
-        <article class="card surface">
-          <div class="icon i-green"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></div>
-          <h3>Secure connections</h3>
-          <p>Every site opens over HTTPS when it supports it. One that can't still opens, with a warning first if you've asked for one.</p>
-        </article>
-        <article class="card surface">
-          <div class="icon i-blue"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></div>
-          <h3>Downloads ask first</h3>
-          <p>No site can drop a file on your Mac without asking you, and a private window's download list goes when you close it.</p>
-        </article>
-        <article class="card surface">
-          <div class="icon i-purple"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-6"/></svg></div>
-          <h3>Privacy Report</h3>
-          <p>Your start page shows how many trackers Ufolio stopped over the last 30 days, how many sites tried to follow you, and the worst offender.</p>
-        </article>
+      <svg viewBox="0 0 520 380" role="img" aria-label="A cloaked flying saucer, drawn only as a dotted outline, hides in front of a crescent moon.">
+        <circle cx="330" cy="150" r="110" fill="#ffd27a"/><circle cx="380" cy="120" r="100" fill="#8e1f5f"/>
+        <g fill="none" stroke="#fff1d6" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 16">
+          <path d="M170 200 C170 120 330 120 330 200"/><ellipse cx="250" cy="215" rx="200" ry="40"/><path d="M170 255 L330 255"/>
+        </g>
+        <g fill="#fff1d6"><circle cx="110" cy="214" r="7"/><circle cx="180" cy="226" r="7"/><circle cx="250" cy="230" r="7"/><circle cx="320" cy="226" r="7"/><circle cx="390" cy="214" r="7"/></g>
+        <g fill="#fff1d6"><circle cx="40" cy="60" r="3"/><circle cx="470" cy="330" r="3"/><circle cx="90" cy="330" r="2.5"/><path d="M470 40 l4 12 l12 4 l-12 4 l-4 12 l-4 -12 l-12 -4 l12 -4z"/></g>
+      </svg>
+    </div>
+    <div class="grid three">
+      <article class="ticket"><span class="dot" style="background: var(--mint)"></span><h3>Fingerprinting protection</h3><p>Third-party cookies blocked, and every page sees Global Privacy Control turned on.</p></article>
+      <article class="ticket"><span class="dot" style="background: var(--sun)"></span><h3>Clean Links</h3><p>Strips utm_source, fbclid and gclid, and skips tracking redirects and AMP pages.</p></article>
+      <article class="ticket"><span class="dot" style="background: var(--lilac)"></span><h3>Private Browsing</h3><p>Windows that keep no history and no cookies. Force Field changes made there stay there.</p></article>
+      <article class="ticket"><span class="dot" style="background: var(--coral)"></span><h3>Impostor alerts</h3><p>Spots look-alike addresses such as paypa1.com before you type anything.</p></article>
+      <article class="ticket"><span class="dot" style="background: var(--tang)"></span><h3>Profiles</h3><p>Work and Personal, each with its own history, bookmarks, cookies and sign-ins.</p></article>
+      <article class="ticket"><span class="dot" style="background: var(--magenta)"></span><h3>Downloads ask first</h3><p>No site can drop a file on your Mac without asking you.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- Everything else -->
+<section class="band on-cream" id="features" aria-labelledby="features-title">
+  <div class="wrap">
+    <p class="eyebrow"><b>FILE 04</b> A joy to pilot</p>
+    <h2 class="painted big" id="features-title" style="color: var(--plum); text-shadow: 4px 4px 0 var(--sun)">Everything on board.<br>Nothing in the way.</h2>
+    <div class="grid three">
+      <article class="ticket"><span class="dot" style="background: var(--sun)"></span><h3>Made to feel at home</h3><p>A site’s own colour fills the toolbar, and tabs sit along the top or down the side, the way you like them.</p></article>
+      <article class="ticket"><span class="dot" style="background: var(--mint)"></span><h3>Ufolio Sync</h3><p>Bookmarks, history, open tabs and settings on every Mac you use, through your own iCloud Drive, sealed with your own pairing code.</p></article>
+      <article class="ticket"><span class="dot" style="background: var(--coral)"></span><h3>Picture in Picture</h3><p>A playing video floats when you switch tabs, and slips back in when you return.</p></article>
+      <article class="ticket"><span class="dot" style="background: var(--lilac)"></span><h3>Tabs that rest</h3><p>Tabs you’re not using sleep and hand their memory back, and every tab wakes exactly where you left it.</p></article>
+      <article class="ticket"><span class="dot" style="background: var(--tang)"></span><h3>Reopen anything</h3><p>Closed a tab too soon? ⌘⇧T brings it back.</p></article>
+      <article class="ticket"><span class="dot" style="background: var(--magenta)"></span><h3>Autoplay, on your terms</h3><p>Videos wait for a click, everywhere or site by site.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- Updates -->
+<section class="band on-night" id="updates" aria-labelledby="updates-title">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow"><b>FILE 05</b> Always up to date</p>
+      <h2 class="painted big shadow-mag" id="updates-title">Pick your channel.</h2>
+      <p class="lede">Ufolio updates itself quietly and shows you what’s new. Choose Stable for finished releases, or Beta to try new features first. Every update is signed and checked before it installs, and if one ever won’t start, Ufolio offers to go back.</p>
+    </div>
+    <div class="radio" data-on="stable">
+      <div class="dial">
+        <div class="scale" aria-hidden="true"><span class="tick">88</span><span data-mark="stable">STABLE</span><span>96</span><span>100</span><span data-mark="beta">BETA</span><span class="tick">108</span></div>
+        <div class="needle" aria-hidden="true"></div>
+        <div class="readout"><strong id="channel-version">Ufolio</strong><span>Signed and checked</span></div>
+      </div>
+      <p class="detail" id="channel-detail" aria-live="polite">Finished releases only. Recommended for everyday browsing.</p>
+      <div class="knobs" role="group" aria-label="Update channel">
+        <button type="button" data-channel="stable" aria-pressed="true">Stable</button>
+        <button type="button" data-channel="beta" aria-pressed="false">Beta</button>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- Features bento -->
-  <section class="section tint" id="features">
-    <div class="wrap">
-      <div class="center-head">
-        <p class="eyebrow"><span class="case">File 04</span>A joy to pilot</p>
-        <h2>Everything on board.<br>Nothing in the way.</h2>
-      </div>
-      <div class="bento">
-        <article class="tile t-wide t-purple">
-          <h3>Made to feel at home</h3>
-          <p>A site's own colour fills the toolbar behind its glass, and tabs sit along the top or down the side, the way you like them.</p>
-          <canvas class="art art-tile" data-art="home" role="img" aria-label="Two browser windows, one with tabs on top and one with tabs down the side, whose toolbars take on each site's colour"></canvas>
-        </article>
-        <article class="tile surface">
-          <h3>Reopen anything</h3>
-          <p>Closed a tab too soon? ⌘⇧T brings it back.</p>
-          <div class="keys" aria-hidden="true"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>T</kbd></div>
-        </article>
-        <article class="tile t-wide t-green">
-          <h3>Tabs that rest</h3>
-          <p>Tabs you're not using sleep and hand their memory back, and ones you haven't looked at in a while can close themselves. Every tab wakes exactly where you left it.</p>
-          <canvas class="art art-tile" data-art="rest" role="img" aria-label="A tab dozes off and its memory bar drains, then wakes when it is clicked"></canvas>
-        </article>
-        <article class="tile t-wide t-purple">
-          <h3>Ufolio Sync</h3>
-          <p>Bookmarks, history, open tabs and settings on every Mac you use, through your own iCloud Drive, sealed with your own pairing code. No account to make, and nothing touches our servers.</p>
-          <canvas class="art art-tile" data-art="sync" role="img" aria-label="The saucer carries a crate from one Mac to another"></canvas>
-        </article>
-        <article class="tile surface">
-          <h3>Favourites, ready ahead</h3>
-          <p>Head Start loads your first six favourites after launch, so they open straight away.</p>
-        </article>
-        <article class="tile surface">
-          <h3>Picture in Picture</h3>
-          <p>A playing video floats when you switch tabs, and slips back in when you return.</p>
-        </article>
-        <article class="tile surface">
-          <h3>Compact Mode</h3>
-          <p>Hide the tabs and toolbar so the page fills the window.</p>
-        </article>
-        <article class="tile surface">
-          <h3>Autoplay, on your terms</h3>
-          <p>Videos wait for a click, everywhere or site by site.</p>
-        </article>
-        <article class="tile surface">
-          <h3>Busy tab alerts</h3>
-          <p>A notice lets you know when a page is working your Mac hard.</p>
-        </article>
-        <article class="tile surface">
-          <h3>Settings your way</h3>
-          <p>Choose your look, your downloads folder and how tabs behave, or start fresh with Reset Ufolio.</p>
-        </article>
-        <article class="tile surface">
-          <h3>Beamed away</h3>
-          <p>Watch the mothership beam up ads, crypto miners and scams, and forgotten sites get vacuumed away.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Update channels -->
-  <section class="section" id="updates">
-    <div class="wrap split reverse">
-      <div class="copy">
-        <p class="eyebrow"><span class="case">File 05</span>Always up to date</p>
-        <h2>Pick your channel.</h2>
-        <p>Ufolio updates itself quietly and shows you what's new. Choose Stable for finished releases,
-          or Beta to try new features first. Every update is signed and checked before it installs,
-          and if one ever won't start, Ufolio offers to go back.</p>
-      </div>
-      <div class="art-stack">
-      <canvas class="art art-side" data-art="delivery" role="img" aria-label="The saucer lowers an update crate into the Ufolio window and the progress bar fills"></canvas>
-      <div class="panel panel-light channel-panel surface">
-        <p class="panel-title">Settings › Software Update</p>
-        <div class="segmented" role="tablist" aria-label="Update channel">
-          <button role="tab" aria-selected="true" data-channel="stable">Stable</button>
-          <button role="tab" aria-selected="false" data-channel="beta">Beta</button>
-        </div>
-        <p class="channel-detail" id="channel-detail">Finished releases only. Recommended for everyday browsing.</p>
-        <div class="version-row surface">
-          <img src="assets/favicon.png" alt="" width="40" height="40">
-          <div><b id="channel-version">Ufolio 0.66.1</b><span>Up to date</span></div>
-        </div>
-      </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Download -->
-  <section class="section download" id="download">
-    <div class="wrap center-head">
-      <canvas class="art art-head art-big" data-art="liftoff" role="img" aria-label="The Ufolio saucer lifts off its launch pad in a puff of smoke"></canvas>
-      <h2>Ready for liftoff?</h2>
-      <p class="lede">Free, open source, and yours in about 30 seconds.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary btn-large js-download" href="https://github.com/Ufolio/Ufolio5/releases/latest">Download Ufolio for Mac</a>
-      </div>
-      <p class="meta"><span class="js-version"></span>macOS 15 Sequoia or later · Apple Silicon &amp; Intel<span class="js-size"> · under 10 MB</span></p>
-      <ol class="steps">
-        <li class="surface"><b>1</b><span>Open the downloaded DMG.</span></li>
-        <li class="surface"><b>2</b><span>Drag Ufolio onto Applications.</span></li>
-        <li class="surface"><b>3</b><span>First launch only: click Done, then Open Anyway in System Settings › Privacy &amp; Security.</span></li>
-      </ol>
-    </div>
-  </section>
-
+<!-- Download -->
+<section class="band on-sunset" id="download" aria-labelledby="download-title" style="text-align: center; overflow: hidden">
+  <div class="wrap">
+    <svg viewBox="0 0 600 260" style="width: min(600px, 100%); margin: 0 auto" role="img" aria-label="The Ufolio saucer hovers over a striped sunset, beaming down.">
+      <defs><clipPath id="dsun"><circle cx="300" cy="230" r="150"/></clipPath><linearGradient id="dbeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6e4" stop-opacity=".95"/><stop offset="1" stop-color="#fff6e4" stop-opacity=".2"/></linearGradient></defs>
+      <g clip-path="url(#dsun)"><rect x="100" y="60" width="400" height="200" fill="#ff8a3d"/><rect x="100" y="150" width="400" height="12" fill="#c2185b"/><rect x="100" y="180" width="400" height="16" fill="#c2185b"/><rect x="100" y="214" width="400" height="20" fill="#c2185b"/></g>
+      <polygon points="270,112 330,112 400,250 200,250" fill="url(#dbeam)"/>
+      <path d="M246 94 L254 60 Q300 46 346 60 L354 94 Z" fill="#2e0e47" stroke="#fff1d6" stroke-width="3"/>
+      <ellipse cx="300" cy="100" rx="130" ry="22" fill="#2e0e47" stroke="#ff8a3d" stroke-width="3"/>
+      <g fill="#fff6e4"><ellipse cx="210" cy="104" rx="8" ry="4"/><ellipse cx="255" cy="110" rx="8" ry="4"/><ellipse cx="300" cy="112" rx="8" ry="4"/><ellipse cx="345" cy="110" rx="8" ry="4"/><ellipse cx="390" cy="104" rx="8" ry="4"/></g>
+      <rect x="0" y="248" width="600" height="12" fill="#1b0b33"/>
+    </svg>
+    <h2 class="painted big shadow-mag" id="download-title" style="margin-top: 20px">Get beamed up.</h2>
+    <p class="lede" style="margin-inline: auto">Free, open source, and yours in about 30 seconds.</p>
+    <p style="margin: 30px 0 0"><a class="btn btn-sun js-download" href="https://github.com/Ufolio/Ufolio5/releases/latest">Download Ufolio for Mac</a></p>
+    <p class="fine" style="margin-top: 16px"><span class="js-version"></span>macOS 15 Sequoia or later · Apple silicon &amp; Intel</p>
+    <ol class="steps">
+      <li>Open the downloaded disk image.</li>
+      <li>Drag Ufolio onto Applications.</li>
+      <li>First launch only: click Done, then Open Anyway in System Settings › Privacy &amp; Security.</li>
+    </ol>
+  </div>
+</section>
 </main>
 
-<footer class="footer">
-  <div class="wrap footer-inner">
-    <div class="brand"><img src="assets/favicon.png" alt="" width="22" height="22"><span>Ufolio</span></div>
-    <nav aria-label="Footer">
-      <a href="https://github.com/Ufolio/Ufolio5">Source code</a>
-      <a href="releases/">Release notes</a>
-      <a href="https://github.com/Ufolio/Ufolio5/issues">Feedback</a>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Back to the top">
+      <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="url(#ug)" stroke-width="2.6" stroke-linecap="round"><path d="M4 3 V20 A16 16 0 0 0 36 20 V3"/><path d="M10 3 V20 A10 10 0 0 0 30 20 V3"/><path d="M16 9 V20 A4 4 0 0 0 24 20 V9"/></g></svg>
+      <span>Ufolio</span>
+    </a>
+    <nav aria-label="More">
+      <a href="https://github.com/Ufolio/Ufolio5">Source code</a><a href="releases/">Release notes</a><a href="https://github.com/Ufolio/Ufolio5/issues">Feedback</a>
     </nav>
-    <p class="eot">End of transmission.</p>
-    <p>© 2026 Ufolio. Free software under the GNU GPL v3. This site uses no cookies and no trackers.</p>
+    <p>© 2026 Ufolio. Free software under the GNU GPL v3. This site uses no cookies and no analytics.</p>
   </div>
 </footer>
-
-<script src="main.js" defer></script>
-<script type="module" src="illustrations/mount.js"></script>
+<script src="ufo.js" defer></script>
 </body>
 </html>

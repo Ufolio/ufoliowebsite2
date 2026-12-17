@@ -5,70 +5,86 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Release Notes — Ufolio</title>
   <meta name="description" content="Every version of Ufolio and what changed in it.">
+  <meta name="theme-color" content="#1b0b33">
   <link rel="canonical" href="https://ufoliobrowser.com/releases/">
   <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="../styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Shrikhand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../ufo.css">
   <style>
-    .rel-hero { padding: 72px 0 24px; text-align: center; }
-    .rel-hero h1 { font-size: clamp(40px, 7vw, 64px); letter-spacing: -0.045em; font-weight: 800; }
-    .rel-filter { margin: 28px auto 0; display: inline-grid; grid-template-columns: repeat(3, auto); padding: 4px; border-radius: 12px; background: var(--line); }
-    .rel-filter button { font: inherit; font-size: 14px; font-weight: 600; height: 34px; padding: 0 16px; border: 0; border-radius: 9px; background: transparent; color: var(--text-2); cursor: pointer; }
-    .rel-filter button[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
-    .timeline { max-width: 760px; margin: 40px auto 120px; padding: 0 24px; position: relative; }
-    .timeline::before { content: ""; position: absolute; left: 31px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
-    .release { position: relative; padding-left: 40px; margin-bottom: 28px; }
-    .release::before { content: ""; position: absolute; left: 2px; top: 22px; width: 12px; height: 12px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px var(--bg); }
-    .release.beta::before { background: #ff9f0a; }
-    .release-card { background: var(--bg-tint); border-radius: 20px; padding: 22px 26px; }
-    .release-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .release-head h2 { font-size: 22px; letter-spacing: -0.03em; }
-    .rel-date { margin-left: auto; font-size: 13px; color: var(--text-3); font-variant-numeric: tabular-nums; }
-    .badge { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 980px; background: rgba(76,201,74,.16); color: #1f8f3c; }
-    .beta .badge { background: rgba(255,159,10,.18); color: #b36200; }
-    @media (prefers-color-scheme: dark) { .badge { color: #5fd877; } .beta .badge { color: #ffb340; } }
-    .release h3 { margin-top: 16px; font-size: 15px; letter-spacing: -0.01em; }
-    .release ul { margin: 8px 0 0; padding-left: 20px; color: var(--text-2); font-size: 15px; }
-    .release li { margin: 4px 0; }
-    .rel-status { text-align: center; color: var(--text-3); margin-top: 40px; }
-    @media (max-width: 734px) { .timeline::before { left: 23px; } .release-card { padding: 18px; } }
+    .rel-hero { padding: 150px 0 40px; background: linear-gradient(180deg, var(--plum) 0 55%, var(--grape) 55% 68%, var(--violet) 68% 80%, var(--berry) 80% 90%, #a92a5d 90%); }
+    .rel-hero .wrap { max-width: 820px; }
+    .filter { display: inline-flex; gap: 10px; margin-top: 30px; flex-wrap: wrap; }
+    .filter button { min-height: 44px; padding: 0 20px; border-radius: 999px; border: 3px solid var(--plum); background: var(--grape); color: var(--cream); font: 700 14px var(--body); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; box-shadow: 4px 4px 0 var(--plum); }
+    .filter button[aria-pressed="true"] { background: var(--sun); color: var(--ink); }
+    .rel-list { background: var(--cream); color: var(--ink); padding: 64px 0 110px; }
+    .rel-list .wrap { max-width: 820px; }
+    .release { background: var(--paper); border: 3px solid var(--plum); border-radius: 20px; padding: 26px 28px 24px; box-shadow: 7px 7px 0 var(--magenta); margin-bottom: 30px; }
+    .release.newest { box-shadow: 7px 7px 0 var(--tang); }
+    .release-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .release-head h2 { margin: 0; font-family: var(--sign); font-weight: 400; font-size: 34px; line-height: 1; letter-spacing: .01em; }
+    .badge { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; padding: 5px 11px 4px; border-radius: 999px; border: 2px solid var(--plum); background: var(--mint); }
+    .beta .badge { background: var(--sun); }
+    .rel-date { margin-left: auto; font-size: 14px; font-weight: 700; color: var(--berry); font-variant-numeric: tabular-nums; }
+    .release h3 { margin: 18px 0 0; font-size: 16px; }
+    .release ul { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
+    .release li { font-size: 16px; line-height: 1.55; color: #3d2350; padding-left: 26px; position: relative; }
+    .release li::before { content: ""; position: absolute; left: 0; top: 6px; width: 13px; height: 13px; background: var(--magenta); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+    .release li b.tag { font-family: var(--sign); font-weight: 400; font-size: 15px; letter-spacing: .06em; color: var(--magenta); margin-right: 6px; }
+    .release code { font-size: .92em; background: #f6e3c4; padding: 1px 5px; border-radius: 5px; }
+    .rel-status { text-align: center; color: var(--berry); font-weight: 700; margin: 0; }
+    .rel-status a { color: var(--magenta); }
+    @media (max-width: 640px) { .rel-hero { padding-top: 120px; } .release { padding: 20px; } .release-head h2 { font-size: 28px; } .rel-date { margin-left: 0; width: 100%; } }
   </style>
 </head>
 <body>
-<header class="nav">
-  <div class="nav-inner">
-    <a class="brand" href="../"><img src="../assets/favicon.png" alt="" width="28" height="28"><span>Ufolio</span></a>
-    <nav class="nav-links" aria-label="Sections">
-      <a href="../#speed">Speed</a><a href="../#force-field">Force Field</a><a href="../#privacy">Privacy</a><a href="./">Release Notes</a>
+<a class="skip" href="#main">Skip to the notes</a>
+<header class="top solid">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="Ufolio home">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="ug" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9a4ff"/><stop offset="1" stop-color="#7dffb3"/></linearGradient></defs><g fill="none" stroke="url(#ug)" stroke-width="2.6" stroke-linecap="round"><path d="M4 3 V20 A16 16 0 0 0 36 20 V3"/><path d="M10 3 V20 A10 10 0 0 0 30 20 V3"/><path d="M16 9 V20 A4 4 0 0 0 24 20 V9"/></g></svg>
+      <span>Ufolio</span>
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a href="../#new">Ufolio 5</a><a href="../#speed">Speed</a><a href="../#forcefield">Force Field</a><a href="../#privacy">Privacy</a><a href="../#features">Features</a><a href="./" aria-current="page">Release Notes</a>
     </nav>
-    <a class="btn btn-small btn-accent" href="../#download">Download</a>
+    <a class="btn btn-cream" href="../#download">Download</a>
   </div>
 </header>
 
-<main>
+<main id="main">
   <section class="rel-hero">
     <div class="wrap">
-      <p class="eyebrow">Release timeline</p>
-      <h1>What's new in Ufolio.</h1>
-      <p class="lede">Every version, newest first. Beta versions come first to the Beta channel in Settings › Software Update.</p>
-      <div class="rel-filter" role="group" aria-label="Show">
-        <button aria-pressed="true" data-show="all">All</button>
-        <button aria-pressed="false" data-show="release">Releases</button>
-        <button aria-pressed="false" data-show="beta">Betas</button>
+      <p class="eyebrow" style="color: var(--mint)"><b>LOGBOOK</b> Release notes</p>
+      <h1 class="painted big shadow-mag">What’s new in Ufolio.</h1>
+      <p class="lede">Every version, newest first. New versions reach the Beta channel first, in Settings › Software Update.</p>
+      <div class="filter" role="group" aria-label="Show">
+        <button type="button" aria-pressed="true" data-show="all">All</button>
+        <button type="button" aria-pressed="false" data-show="release">Releases</button>
+        <button type="button" aria-pressed="false" data-show="beta">Betas</button>
       </div>
     </div>
   </section>
-  <div class="timeline" id="timeline"></div>
-  <p class="rel-status" id="status">Loading release notes…</p>
+  <section class="rel-list">
+    <div class="wrap">
+      <div id="timeline"></div>
+      <p class="rel-status" id="status" aria-live="polite">Loading the release notes…</p>
+    </div>
+  </section>
 </main>
 
-<footer class="footer">
-  <div class="wrap footer-inner">
-    <div class="brand"><img src="../assets/favicon.png" alt="" width="22" height="22"><span>Ufolio</span></div>
-    <nav aria-label="Footer"><a href="https://github.com/Ufolio/Ufolio2">Source code</a><a href="https://github.com/Ufolio/Ufolio2/releases">Downloads</a></nav>
-    <p>© 2026 Ufolio. Free software under the GNU GPL v3. This site uses no cookies and no trackers.</p>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="Ufolio home">
+      <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="url(#ug)" stroke-width="2.6" stroke-linecap="round"><path d="M4 3 V20 A16 16 0 0 0 36 20 V3"/><path d="M10 3 V20 A10 10 0 0 0 30 20 V3"/><path d="M16 9 V20 A4 4 0 0 0 24 20 V9"/></g></svg>
+      <span>Ufolio</span>
+    </a>
+    <nav aria-label="More"><a href="https://github.com/Ufolio/Ufolio5">Source code</a><a href="https://github.com/Ufolio/Ufolio5/releases">All downloads</a><a href="https://github.com/Ufolio/Ufolio5/issues">Feedback</a></nav>
+    <p>© 2026 Ufolio. Free software under the GNU GPL v3. This site uses no cookies and no analytics.</p>
   </div>
 </footer>
 
@@ -79,21 +95,26 @@
   const list = document.getElementById('timeline');
   const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const inline = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`(.+?)`/g, '<code>$1</code>');
-  // When each version came out: GitHub's record of the release (versions from before Ufolio moved
-  // to this GitHub account have none, and simply show no date).
+  // "FORCE FIELD: what changed" shows its capitals as a small painted label.
+  const item = t => {
+    const m = t.match(/^([A-Z0-9][A-Z0-9 &'’-]{1,30}):\s+(.+)$/);
+    return m ? `<b class="tag">${esc(m[1])}</b>${inline(m[2])}` : inline(t);
+  };
+  // When each version came out, from GitHub's record of its release (Ufolio 5, and the older versions before it).
   const dates = {};
-  const datesLoaded = fetch('https://api.github.com/repos/Ufolio/Ufolio2/releases?per_page=100')
-    .then(r => r.ok ? r.json() : [])
-    .then(list => list.forEach(r => { if (r.tag_name && r.published_at) dates[r.tag_name.replace(/^v/, '')] = r.published_at; }))
-    .catch(() => {});
+  const datesLoaded = Promise.all(['Ufolio5', 'Ufolio2'].map(repo =>
+    fetch(`https://api.github.com/repos/Ufolio/${repo}/releases?per_page=100`)
+      .then(r => (r.ok ? r.json() : []))
+      .then(rs => rs.forEach(r => { const v = r.tag_name && r.tag_name.replace(/^v/, ''); if (v && r.published_at && !dates[v]) dates[v] = r.published_at; }))
+      .catch(() => {})));
   const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
   let text;
   try {
-    const r = await fetch('https://raw.githubusercontent.com/Ufolio/Ufolio2/main/CHANGELOG.md', { cache: 'no-cache' });
+    const r = await fetch('https://raw.githubusercontent.com/Ufolio/Ufolio5/main/CHANGELOG.md', { cache: 'no-cache' });
     if (!r.ok) throw new Error(r.status);
     text = await r.text();
   } catch (e) {
-    status.innerHTML = 'Couldn’t load the release notes. <a class="accent" href="https://github.com/Ufolio/Ufolio2/blob/main/CHANGELOG.md">Read them on GitHub</a>.';
+    status.innerHTML = 'Couldn’t load the release notes. <a href="https://github.com/Ufolio/Ufolio5/blob/main/CHANGELOG.md">Read them on GitHub</a>.';
     return;
   }
   const versions = [];
@@ -114,22 +135,25 @@
     }
   }
   await datesLoaded;
-  list.innerHTML = versions.map(v => {
+  const name = v => v.replace(/(\.0)+(?=-|$)/, '').replace(/-beta\.(\d+)/, ' beta $1');
+  list.innerHTML = versions.map((v, i) => {
     const beta = v.version.includes('-');
-    const label = beta ? 'Beta' + (v.version.match(/beta\.(\d+)/) ? ' ' + v.version.match(/beta\.(\d+)/)[1] : '') : 'Release';
-    return `<article class="release ${beta ? 'beta' : 'stable'}">
-      <div class="release-card surface">
-        <div class="release-head"><h2>Ufolio ${esc(v.version)}</h2><span class="badge">${label}</span>${dates[v.version] ? `<time class="rel-date" datetime="${esc(dates[v.version])}">${fmt.format(new Date(dates[v.version]))}</time>` : ''}</div>
-        ${v.sections.map(s => `${s.title ? `<h3>${inline(s.title)}</h3>` : ''}<ul>${s.items.map(i => `<li>${inline(i)}</li>`).join('')}</ul>`).join('')}
-      </div></article>`;
+    const date = dates[v.version];
+    return `<article class="release ${beta ? 'beta' : 'stable'}${i === 0 ? ' newest' : ''}">
+        <div class="release-head"><h2>Ufolio ${esc(name(v.version))}</h2><span class="badge">${i === 0 ? 'Newest' : beta ? 'Beta' : 'Release'}</span>${date ? `<time class="rel-date" datetime="${esc(date)}">${fmt.format(new Date(date))}</time>` : ''}</div>
+        ${v.sections.map(s => `${s.title ? `<h3>${inline(s.title)}</h3>` : ''}<ul>${s.items.map(t => `<li>${item(t)}</li>`).join('')}</ul>`).join('')}
+      </article>`;
   }).join('');
   status.textContent = '';
-  document.querySelectorAll('.rel-filter button').forEach(b => b.addEventListener('click', () => {
-    document.querySelectorAll('.rel-filter button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  document.querySelectorAll('.filter button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.filter button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
     const show = b.dataset.show;
+    let shown = 0;
     document.querySelectorAll('.release').forEach(r => {
       r.hidden = show === 'release' ? r.classList.contains('beta') : show === 'beta' ? r.classList.contains('stable') : false;
+      if (!r.hidden) shown++;
     });
+    status.textContent = shown ? '' : 'No finished releases of Ufolio 5 yet. The first one is on its way.';
   }));
 })();
 </script>
