@@ -51,8 +51,11 @@ body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-in
 .top { position: fixed; top: 0; left: 0; right: 0; z-index: 40; transition: background .3s ease, box-shadow .3s ease; }
 .top.solid { background: rgba(22, 10, 42, .86); backdrop-filter: blur(14px) saturate(150%); -webkit-backdrop-filter: blur(14px) saturate(150%); box-shadow: 0 3px 0 var(--magenta); }
 .top .wrap { display: flex; align-items: center; gap: 26px; height: 78px; width: min(1360px, 100% - 48px); }
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-.brand span { font-family: var(--paint); font-size: 29px; line-height: 1; color: var(--cream); text-shadow: 3px 3px 0 var(--magenta); }
+.brand .tile { width: 44px; height: 44px; border-radius: 22.4%; box-shadow: 0 0 0 2px var(--cream), 4px 4px 0 2px var(--magenta); }
+.brand .word { width: 113px; height: 38px; }
+footer .brand .tile { width: 38px; height: 38px; } footer .brand .word { width: 98px; height: 33px; }
 .links { display: flex; gap: 26px; margin-left: auto; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
 .links a { text-decoration: none; padding: 8px 0; border-bottom: 2px solid transparent; }
 .links a:hover { color: var(--sun); border-bottom-color: var(--sun); }
@@ -71,17 +74,24 @@ body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-in
 .boarding strong { display: block; font-family: var(--sign); font-weight: 400; font-size: 60px; line-height: 1; margin-top: 4px; color: var(--magenta); }
 .boarding em { display: block; font-family: var(--paint); font-style: normal; font-size: 22px; color: var(--violet); }
 
-/* Hero motion: the saucer bobs, what it beams drifts up, the stars blink. Still with Reduce Motion. */
+/* Hero motion: the saucer bobs and its beam sucks the junk up off the ground and into the hull, one after another.
+   The stars blink. All of it holds still with Reduce Motion, each piece hanging where it's drawn. */
 @media (prefers-reduced-motion: no-preference) {
   #saucer { animation: bob 5.5s ease-in-out infinite; }
-  .junk > g { animation: lift 7s ease-in-out infinite; transform-box: fill-box; }
-  .junk > g:nth-child(2) { animation-delay: -1.4s; } .junk > g:nth-child(3) { animation-delay: -2.8s; }
-  .junk > g:nth-child(4) { animation-delay: -4.2s; } .junk > g:nth-child(5) { animation-delay: -5.6s; }
+  .beam { animation: shimmer 2.4s ease-in-out infinite; }
+  .junk .bit { animation: suck 6s cubic-bezier(.4, .05, .7, .6) var(--d, 0s) infinite both; transform-box: fill-box; transform-origin: center; }
   .twinkle circle:nth-child(3n) { animation: blink 3.2s ease-in-out infinite; }
   .twinkle circle:nth-child(3n+1) { animation: blink 4.4s ease-in-out -1s infinite; }
 }
 @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-@keyframes lift { 0%, 100% { translate: 0 0; } 50% { translate: 0 -16px; } }
+@keyframes shimmer { 0%, 100% { opacity: .82; } 50% { opacity: 1; } }
+@keyframes suck {
+  0% { translate: 0 var(--sy); scale: 1; rotate: 0deg; opacity: 0; }
+  12% { opacity: 1; }
+  45% { rotate: -8deg; }
+  82% { opacity: 1; scale: .55; }
+  100% { translate: var(--ex) var(--ey); scale: .08; rotate: 22deg; opacity: 0; }
+}
 @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
 
 /* Marquee */
@@ -190,5 +200,5 @@ footer p { margin: 0; width: 100%; color: #d9c6e6; font-size: 14px; }
   .radio { padding: 20px; }
   .radio .scale .tick { display: none; }
   .sign { grid-template-columns: 1fr; }
-  .brand span { font-size: 25px; }
+  .brand .word { width: 98px; height: 33px; } .brand .tile { width: 38px; height: 38px; }
 }
