@@ -36,6 +36,16 @@ h1, h2, h3 { font-family: var(--display); margin: 0; font-weight: 600; letter-sp
 h1 { font-size: clamp(44px, 6.4vw, 84px); line-height: 1.02; font-weight: 700; letter-spacing: -.045em; }
 h2 { font-size: clamp(36px, 4.8vw, 60px); line-height: 1.04; font-weight: 700; letter-spacing: -.04em; }
 h1, h2 { background: linear-gradient(180deg, #fff 30%, rgba(255, 255, 255, .72)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+/* "Ufolio" in the hero: frosted green, the logo's alien colour, with an icy sheen rippling through it and a soft glow breathing behind */
+.ripple { position: relative; display: inline-block; isolation: isolate;
+  background: linear-gradient(105deg, transparent 30%, rgba(240, 255, 244, .0) 36%, rgba(240, 255, 244, .95) 46%, rgba(205, 255, 214, .7) 50%, rgba(240, 255, 244, .95) 54%, transparent 64%) -150% 0 / 220% 100% no-repeat,
+    linear-gradient(180deg, #b9ffb0 0%, #6fe36a 45%, #3fbf55 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: sheen 5.5s cubic-bezier(.45, 0, .25, 1) infinite; }
+.ripple::after { content: attr(data-text); position: absolute; inset: 0; z-index: -1; color: #5fd95f; background: none;
+  -webkit-text-fill-color: #5fd95f; filter: blur(22px); opacity: .45; animation: glow 5.5s ease-in-out infinite; pointer-events: none; }
+@keyframes sheen { 0% { background-position: 180% 0, 0 0; } 70%, 100% { background-position: -80% 0, 0 0; } }
+@keyframes glow { 0%, 100% { opacity: .28; } 45% { opacity: .6; } }
 h3 { font-size: 17px; letter-spacing: -.015em; line-height: 1.3; }
 p { margin: 0; }
 .sub { color: var(--text-2); font-size: 19px; line-height: 1.47; letter-spacing: -.015em; text-wrap: pretty; }
@@ -260,6 +270,7 @@ footer p { width: 100%; }
   .feed-col, .js .hero-copy > *, .js .hero .shot, .js .ff, .js .ff-list li, .js .ff-stats i::after { animation: none; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
   .box-wrap::before, .box-wrap::after { animation: none; }
+  .ripple, .ripple::after { animation: none; }
 }
 
 /* Narrower screens: grids stack; on a phone the picture is shown larger, cropped to Force Field */
