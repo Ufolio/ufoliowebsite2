@@ -6,7 +6,7 @@
   // Download buttons go straight to the newest Ufolio's disk image, and say which version it is.
   const channels = {
     stable: { version: 'Coming soon', detail: 'The first stable Ufolio 5 is on its way. Until then, the newest is on Beta.' },
-    beta: { version: 'Ufolio 5 beta', detail: 'New features first. If one won’t start, Ufolio offers to go back.' },
+    beta: { version: 'Ufolio 5 beta', detail: 'Be first to try what’s new. If a feature won’t start, Ufolio offers to switch you back.' },
   };
   const label = r => 'Ufolio ' + r.tag_name.replace(/^v/, '').replace(/(\.0)+(?=-|$)/, '').replace(/-beta\.(\d+)/, ' beta $1');
   fetch('https://api.github.com/repos/Ufolio/Ufolio5/releases?per_page=30', { cache: 'no-cache' })
