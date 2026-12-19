@@ -11,7 +11,7 @@
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="../site.css?v=13">
+  <link rel="stylesheet" href="../site.css?v=14">
   <style>
     .rel-hero { padding: 170px 0 56px; isolation: isolate; overflow: hidden; }
     .rel-hero .wrap, .rel-list .wrap { max-width: 760px; }
@@ -21,8 +21,8 @@
     .release { border-top: 1px solid var(--line); padding: 40px 0 36px; display: grid; grid-template-columns: 190px 1fr; gap: 28px; }
     .release-head { display: grid; gap: 8px; align-content: start; }
     .release-head h2 { font-size: 24px; letter-spacing: -.03em; line-height: 1.15; background: none; color: #fff; }
-    .badge { justify-self: start; font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 980px; background: var(--glass-fill); color: var(--text-2); box-shadow: var(--glass-edge); }
-    .newest .badge { background: rgba(61, 220, 132, .14); color: var(--green); box-shadow: none; }
+    .badge { justify-self: start; font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 6px; background: var(--glass-fill); color: var(--text-2); box-shadow: var(--glass-edge); }
+    .newest .badge { background: rgba(95, 217, 95, .14); color: var(--green); box-shadow: none; }
     .rel-date { font-size: 13px; color: var(--text-3); font-variant-numeric: tabular-nums; }
     .release h3 { margin: 4px 0 10px; font-size: 17px; letter-spacing: -.02em; }
     .release ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
@@ -31,7 +31,6 @@
     .release code { font: 13px var(--mono); background: rgba(255, 255, 255, .08); padding: 2px 6px; border-radius: 6px; }
     .rel-status { color: var(--text-3); text-align: center; }
     .rel-status a { color: #fff; text-decoration: underline; }
-    .rel-hero::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 40px; width: min(1100px, 140%); aspect-ratio: 3 / 1; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(255, 194, 61, .10), transparent 75%); filter: blur(10px); pointer-events: none; }
     @media (max-width: 760px) { .release { grid-template-columns: 1fr; gap: 14px; } .rel-hero { padding-top: 130px; } }
   </style>
 </head>
