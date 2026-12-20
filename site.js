@@ -14,7 +14,7 @@
     const v = document.getElementById('channel-version'), d = document.getElementById('channel-detail');
     if (!v || !d) return;
     v.textContent = channels[which].version;
-    d.textContent = channels[which].detail;
+    if (d.textContent !== channels[which].detail) d.textContent = channels[which].detail;  // VoiceOver reads this out when it changes
     document.querySelectorAll('[data-channel]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.channel === which)));
   };
   document.querySelectorAll('[data-channel]').forEach(b => b.addEventListener('click', () => show(b.dataset.channel)));
@@ -53,13 +53,16 @@
     requestAnimationFrame(tick);
   }
 
-  // Sections ease in once as they come into view. Without JavaScript, or with Reduce Motion, they're simply there.
-  const reveals = document.querySelectorAll('.reveal');
+  // Sections and cards ease in as each comes into view, cards that arrive together one after another. Without JavaScript, or with
+  // Reduce Motion, they're simply there.
+  const reveals = document.querySelectorAll('.reveal:not(.grid), .grid.reveal > *');
   if (still || !('IntersectionObserver' in window)) {
     reveals.forEach(el => el.classList.add('in'));
   } else {
-    const io = new IntersectionObserver(entries => entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    const io = new IntersectionObserver(entries => entries.filter(e => e.isIntersecting).forEach((e, i) => {
+      e.target.style.setProperty('--delay', `${Math.min(i, 7) * 60}ms`);
+      e.target.classList.add('in');
+      io.unobserve(e.target);
     }), { rootMargin: '0px 0px -8% 0px' });
     reveals.forEach(el => io.observe(el));
   }

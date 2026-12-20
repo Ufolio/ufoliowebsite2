@@ -11,7 +11,13 @@
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="../site.css?v=14">
+  <meta property="og:title" content="What’s new in Ufolio">
+  <meta property="og:description" content="Every version of Ufolio and what changed in it.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ufoliobrowser.com/releases/">
+  <meta property="og:image" content="https://ufoliobrowser.com/assets/img/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../site.css?v=17">
   <style>
     .rel-hero { padding: 170px 0 56px; isolation: isolate; overflow: hidden; }
     .rel-hero .wrap, .rel-list .wrap { max-width: 760px; }
@@ -20,7 +26,7 @@
     .rel-list { padding: 10px 0 140px; }
     .release { border-top: 1px solid var(--line); padding: 40px 0 36px; display: grid; grid-template-columns: 190px 1fr; gap: 28px; }
     .release-head { display: grid; gap: 8px; align-content: start; }
-    .release-head h2 { font-size: 24px; letter-spacing: -.03em; line-height: 1.15; background: none; color: #fff; }
+    .release-head h2 { font-size: 24px; letter-spacing: -.03em; line-height: 1.15; padding: 0; margin: 0; background: none; color: #fff; }
     .badge { justify-self: start; font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 6px; background: var(--glass-fill); color: var(--text-2); box-shadow: var(--glass-edge); }
     .newest .badge { background: rgba(95, 217, 95, .14); color: var(--green); box-shadow: none; }
     .rel-date { font-size: 13px; color: var(--text-3); font-variant-numeric: tabular-nums; }
@@ -53,7 +59,7 @@
   <section class="rel-hero">
     <div class="wrap">
       <h1>What’s new in Ufolio.</h1>
-      <p class="sub">Every version, newest first. New versions reach the Beta channel first, in Settings › Updates.</p>
+      <p class="sub">Every version, newest first. New versions reach the Beta channel first, in <span class="nowrap">Settings › Updates</span>.</p>
       <div class="seg filter" role="group" aria-label="Show">
         <button type="button" aria-pressed="true" data-show="all">All</button>
         <button type="button" aria-pressed="false" data-show="release">Releases</button>
@@ -84,10 +90,13 @@
   const list = document.getElementById('timeline');
   const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const inline = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`(.+?)`/g, '<code>$1</code>');
-  // "FORCE FIELD: what changed" shows its capitals as a small painted label.
+  // "FORCE FIELD: what changed" shows its capitals as a small label, with names written as Ufolio writes them.
+  const names = { ublock: 'uBlock', autofill: 'AutoFill', pushquick: 'PushQuick', youtube: 'YouTube', https: 'HTTPS', macos: 'macOS' };
+  const small = new Set(['a', 'and', 'at', 'for', 'from', 'in', 'of', 'on', 'the', 'to', 'with', 'without']);
+  const title = t => t.toLowerCase().split(' ').map((w, i) => names[w] || (i && small.has(w) ? w : w.charAt(0).toUpperCase() + w.slice(1))).join(' ');
   const item = t => {
     const m = t.match(/^([A-Z0-9][A-Z0-9 &,%·›'’-]{1,45}):\s+(.+)$/);
-    return m ? `<b class="tag">${esc(m[1].toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase()))}</b>${inline(m[2][0].toUpperCase() + m[2].slice(1))}` : inline(t);
+    return m ? `<b class="tag">${esc(title(m[1]))}</b>${inline(m[2][0].toUpperCase() + m[2].slice(1))}` : inline(t);
   };
   // When each version came out, from GitHub's record of its release.
   const dates = {};
