@@ -86,7 +86,7 @@
   const inline = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`(.+?)`/g, '<code>$1</code>');
   // "FORCE FIELD: what changed" shows its capitals as a small painted label.
   const item = t => {
-    const m = t.match(/^([A-Z0-9][A-Z0-9 &'’-]{1,30}):\s+(.+)$/);
+    const m = t.match(/^([A-Z0-9][A-Z0-9 &,%·›'’-]{1,45}):\s+(.+)$/);
     return m ? `<b class="tag">${esc(m[1].toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase()))}</b>${inline(m[2][0].toUpperCase() + m[2].slice(1))}` : inline(t);
   };
   // When each version came out, from GitHub's record of its release.
