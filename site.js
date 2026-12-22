@@ -6,7 +6,7 @@
   // The channel picker: Stable or Beta, filled in with the real version numbers once GitHub answers.
   const channels = {
     stable: { version: 'Coming soon', detail: 'The first stable Ufolio 5 is on its way. Until then, the newest is on Beta.' },
-    beta: { version: 'Ufolio 5 beta', detail: 'Be first to try what’s new. If a feature won’t start, Ufolio offers to switch you back.' },
+    beta: { version: 'Ufolio 5 beta', detail: 'Be first to try what’s new. If a version won’t start, Ufolio offers to switch you back.' },
   };
   let current = 'beta';
   const show = which => {
@@ -27,9 +27,10 @@
       const release = list.find(r => !r.draft && r.assets.some(a => a.name.endsWith('.dmg')));
       if (release) {
         const dmg = release.assets.find(a => a.name.endsWith('.dmg'));
-        const mb = Math.max(1, Math.round(dmg.size / 1048576));
+        const mb = Math.max(1, Math.round(dmg.size / 1e6));   // as Finder counts it
         document.querySelectorAll('.js-download').forEach(a => { a.href = dmg.browser_download_url; });
         document.querySelectorAll('.js-version').forEach(s => { s.textContent = `${label(release)} · ${mb} MB · `; });
+        document.querySelectorAll('.js-size').forEach(s => { s.textContent = mb; });
       }
       const stable = list.find(r => !r.draft && !r.prerelease);
       const beta = list.find(r => !r.draft && r.prerelease);
