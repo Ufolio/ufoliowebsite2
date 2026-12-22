@@ -153,6 +153,8 @@ section { position: relative; }
 .cell.small { padding: 24px; }
 .cell.small h3 { font-size: 15px; }
 .cell.small p { font-size: 14px; }
+.cell.small .note { font-size: 12px; margin-top: 10px; }
+.cell .note a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
 .cell .ico { width: 36px; height: 36px; border-radius: 10px; background: var(--glass-fill); box-shadow: var(--glass-edge); display: grid; place-items: center; margin-bottom: 18px; }
 .cell .ico svg { width: 18px; height: 18px; stroke: #fff; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
@@ -275,6 +277,7 @@ footer p { width: 100%; }
   .cell.small { flex-direction: row; gap: 16px; padding: 18px; }
   .cell.small .ico { flex: none; margin: 0; }
   .cell.small p { margin-top: 2px; }
+  .cell.small .note { margin-top: 6px; }
   .cell .lead { font-size: 24px; }
   .feed-cols { grid-template-columns: 1fr; } .feed-col:nth-child(2) { display: none; }
   .channel-card { flex-direction: column; align-items: flex-start; }
